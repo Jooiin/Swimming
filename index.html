@@ -1,1905 +1,1808 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#f5f4ef" name="theme-color"/>
-<meta content="Entrenamiento personalizado de natación, aguas abiertas y fuerza con acompañamiento directo." name="description"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="SWIM. Entrenamiento personalizado de natación, aguas abiertas y fuerza. Planificación, análisis técnico y acompañamiento directo.">
 <title>SWIM · Entrena con dirección</title>
-<link href="css/index.css" rel="stylesheet"/>
+<link rel="stylesheet" href="css/index.css">
 
 <style>
-/* =========================================
-   IMÁGENES EDITABLES
-========================================= */
+/* =====================================================
+   SWIM · PREMIUM EXPERIENCE
+   ESTILOS COMPLEMENTARIOS
+===================================================== */
 
-.header .logo img{
-  display:block;
-  width:auto;
-  max-width:150px;
+:root{
+  --sw-paper:#f5f4ef;
+  --sw-white:#ffffff;
+  --sw-ink:#151515;
+  --sw-muted:#777773;
+  --sw-yellow:#e9c94e;
+  --sw-line:rgba(20,20,20,.12);
+  --sw-radius:22px;
+  --sw-width:1240px;
+  --sw-shadow:0 18px 50px rgba(0,0,0,.07);
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body{
+  background:var(--sw-paper);
+  color:var(--sw-ink);
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+body.lock{overflow:hidden}
+
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+
+button:focus-visible,
+a:focus-visible{
+  outline:3px solid var(--sw-yellow);
+  outline-offset:4px;
+}
+
+.wrap{
+  width:min(var(--sw-width),calc(100% - 64px));
+  margin-inline:auto;
+}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(245,244,239,.91);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--sw-line);
+}
+
+.header-inner{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo img{
+  width:112px;
+  height:auto;
   max-height:48px;
   object-fit:contain;
 }
 
-.footer-brand .logo img{
-  display:block;
-  width:auto;
-  max-width:170px;
-  max-height:65px;
-  object-fit:contain;
+.nav{
+  display:flex;
+  align-items:center;
+  gap:32px;
 }
 
-/* =========================================
-   PRESENTACIÓN · IMAGEN A TODA LA SECCIÓN
-========================================= */
+.nav>a{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.09em;
+  transition:opacity .2s;
+}
+
+.nav>a:hover{opacity:.5}
+
+.nav-image{display:none}
+
+.menu-toggle{
+  display:none;
+  border:0;
+  background:transparent;
+  font-size:24px;
+}
+
+/* HERO */
 
 .hero{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:#171717;
+  padding:30px 0 90px;
 }
 
-.hero::before{
+.hero-inner{
+  position:relative;
+  min-height:620px;
+  overflow:hidden;
+  border-radius:28px;
+  background:#181818;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(35px,7vw,90px);
+}
+
+.hero-inner:before{
   content:"";
   position:absolute;
   inset:0;
-  z-index:1;
-  pointer-events:none;
   background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,.76) 0%,
-      rgba(0,0,0,.48) 48%,
-      rgba(0,0,0,.16) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(0,0,0,.32),
-      transparent 45%
-    );
-}
-
-.hero .hero-inner{
-  position:static;
-  z-index:2;
-  grid-template-columns:minmax(0,1fr);
-  min-height:clamp(620px,75vh,850px);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  padding-top:clamp(90px,12vw,150px);
-  padding-bottom:clamp(90px,12vw,150px);
-}
-
-/* TIPOGRAFÍA DE PORTADA */
-
-.hero .hero-inner h1{
-  position:relative;
-  z-index:2;
-  max-width:850px;
-  margin:0;
-  color:#fff;
-  font-size:clamp(3.5rem,7.2vw,7.1rem);
-  font-weight:850;
-  line-height:.94;
-  letter-spacing:-.075em;
-  text-wrap:balance;
-}
-
-.hero .hero-inner h1 br{
-  display:block;
+    linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.22)),
+    linear-gradient(0deg,rgba(0,0,0,.55),transparent 75%);
+  z-index:1;
 }
 
 .hero-brand-image{
   position:absolute;
   inset:0;
-  z-index:0;
-  display:block;
   width:100%;
   height:100%;
-  max-height:none;
-  max-width:none;
   object-fit:cover;
   object-position:center;
-  margin:0;
-  pointer-events:none;
+  opacity:.82;
 }
 
-.hero .hero-inner .hero-intro{
+.hero-content{
   position:relative;
   z-index:2;
-  max-width:590px;
-  margin:27px 0 0;
-  color:rgba(255,255,255,.92);
-  font-size:clamp(1rem,1.45vw,1.2rem);
-  font-weight:450;
-  line-height:1.7;
-  letter-spacing:-.015em;
-  text-wrap:pretty;
+  max-width:750px;
 }
 
-.hero .hero-inner .hero-actions{
-  position:relative;
-  z-index:2;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:13px;
-  width:100%;
-  margin-top:32px;
-}
-
-.hero .hero-inner .hero-actions .btn{
-  position:relative;
-  z-index:2;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  min-height:52px;
-  padding:15px 23px;
-  white-space:normal;
-  text-align:center;
-  line-height:1.2;
-  font-size:.76rem;
-  font-weight:850;
-  letter-spacing:.045em;
-}
-
-@media(max-width:650px){
-  .hero .hero-inner{
-    min-height:650px;
-    padding:115px 0 85px;
-  }
-
-  .hero .hero-inner h1{
-    max-width:100%;
-    font-size:clamp(3.05rem,12vw,4.6rem);
-    line-height:.98;
-    letter-spacing:-.075em;
-  }
-
-  .hero .hero-inner .hero-intro{
-    max-width:440px;
-    margin-top:23px;
-    font-size:1rem;
-    line-height:1.65;
-  }
-
-  .hero .hero-inner .hero-actions{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:11px;
-    max-width:360px;
-    margin-top:27px;
-  }
-
-  .hero .hero-inner .hero-actions .btn{
-    width:100%;
-    min-height:51px;
-    padding:15px 17px;
-    font-size:.72rem;
-  }
-
-  .hero-brand-image{
-    object-position:58% center;
-  }
-
-  .hero::before{
-    background:
-      linear-gradient(
-        90deg,
-        rgba(0,0,0,.7),
-        rgba(0,0,0,.28)
-      ),
-      linear-gradient(
-        0deg,
-        rgba(0,0,0,.42),
-        transparent 65%
-      );
-  }
-}
-
-@media(max-width:380px){
-  .hero .hero-inner h1{
-    font-size:2.85rem;
-  }
-
-  .hero .hero-inner{
-    min-height:620px;
-  }
-}
-
-/* Imágenes de las cards */
-
-#explora .card-method { --card-image: url("img/nova training.png"); }
-#explora .card-direction { --card-image: url("img/nova training.png"); }
-
-#explora .card {
-  background-image: linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.78)), var(--card-image);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #fff;
-  min-height: clamp(340px, 38vw, 480px);
-  overflow: hidden;
-}
-
-#explora .card .number,
-#explora .card .eyebrow,
-#explora .card h3,
-#explora .card p,
-#explora .card .arrow { color: inherit; }
-
-#explora .card p { color: rgba(255,255,255,.88); }
-#explora .card .arrow { color: #ffd60a; }
-
-/* =========================================
-   DUDAS · WHATSAPP CHAT
-========================================= */
-
-.wa-float {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: #111;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 850;
-  letter-spacing: .08em;
-  box-shadow: 0 10px 30px #0003;
-  transition: transform .3s ease, background .3s ease;
-}
-
-.wa-float:hover {
-  background: #292929;
-  transform: translateY(-3px);
-}
-
-.wa-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #FFD200;
-  box-shadow: 0 0 0 4px #FFD20020;
-}
-
-.wa-chat {
-  position: fixed;
-  right: 24px;
-  bottom: 88px;
-  z-index: 101;
-  width: min(370px, calc(100vw - 32px));
-  max-height: min(570px, calc(100dvh - 110px));
-  background: #fff;
-  border: 1px solid #e6e2d9;
-  border-radius: 24px;
-  box-shadow: 0 20px 70px #0003;
-  overflow: hidden;
-  flex-direction: column;
-  animation: wa-slide .3s ease both;
-}
-
-.wa-chat:not([hidden]) { display: flex; }
-.wa-chat[hidden] { display: none; }
-
-@keyframes wa-slide {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.wa-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 23px;
-  background: #111;
-  color: #fff;
-}
-
-.wa-head small {
-  display: block;
-  margin-bottom: 10px;
-  color: #FFD200;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .12em;
-}
-
-.wa-head strong {
-  display: block;
-  font-size: 21px;
-  font-weight: 850;
-  letter-spacing: -.04em;
-}
-
-.wa-head span {
-  display: block;
-  margin-top: 7px;
-  color: #bbb;
-  font-size: 12px;
-}
-
-.wa-head > button {
-  border: 0;
-  background: transparent;
-  color: #fff;
-  font-size: 27px;
-  line-height: 1;
-}
-
-.wa-content {
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.wa-message {
-  width: 90%;
-  padding: 15px;
-  margin-bottom: 23px;
-  background: #F8F7F1;
-  border-radius: 16px 16px 16px 4px;
-}
-
-.wa-message strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-}
-
-.wa-message p {
-  margin: 0;
-  color: #333;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.wa-label,
-.wa-form label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: .1em;
-}
-
-.wa-suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 23px;
-}
-
-.wa-suggestions button {
-  padding: 9px 13px;
-  border: 1px solid #e6e2d9;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font-size: 11px;
-  font-weight: 750;
-  transition: background .2s, border-color .2s;
-}
-
-.wa-suggestions button:hover {
-  background: #fff5b9;
-  border-color: #FFD200;
-}
-
-.wa-form textarea {
-  display: block;
-  width: 100%;
-  min-height: 85px;
-  padding: 13px;
-  border: 1px solid #e6e2d9;
-  border-radius: 14px;
-  resize: vertical;
-  background: #F8F7F1;
-  color: #111;
-  font: inherit;
-  font-size: 13px;
-}
-
-.wa-form textarea:focus {
-  outline: 2px solid #FFD200;
-  border-color: #FFD200;
-}
-
-.wa-send {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  margin-top: 12px;
-  padding: 15px;
-  border: 0;
-  border-radius: 999px;
-  background: #FFD200;
-  color: #111;
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .03em;
-  transition: transform .25s, background .25s;
-}
-
-.wa-send:hover {
-  background: #f0c600;
-  transform: translateY(-2px);
-}
-
-.wa-note {
-  margin: 12px 0 0;
-  color: #777;
-  font-size: 10px;
-  text-align: center;
-}
-
-@media (max-width: 650px) {
-  .wa-float {
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-  }
-
-  .wa-chat {
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-height: 85dvh;
-    border-radius: 24px 24px 0 0;
-  }
-
-  .wa-content {
-    padding-bottom: calc(20px + env(safe-area-inset-bottom));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wa-chat { animation: none; }
-  .wa-float,.wa-send { transition: none; }
-}
-
-/* =========================================
-   SWIM · INTEGRACIÓN RESPONSIVE
-========================================= */
-
-:root{
-  --swim-paper:#F8F7F1;
-  --swim-ink:#111;
-  --swim-line:#e6e2d9;
-  --swim-yellow:#FFD200;
-}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-#analisis,#coach{scroll-margin-top:90px;}
-
-.analysis-section{
-  background:var(--swim-paper);
-  padding:clamp(60px,7vw,100px) 0;
-  border-top:1px solid var(--swim-line);
-}
-
-.analysis-section .wrap{
-  width:min(1100px,calc(100% - 40px));
-  margin:auto;
-}
-
-.analysis-section .section-title{
-  max-width:720px;
-  margin-bottom:32px;
-}
-
-.analysis-section .section-title h2{
-  font-size:clamp(2.3rem,5vw,4.5rem);
-  line-height:1.05;
-  letter-spacing:-.055em;
-  margin:12px 0;
-}
-
-.analysis-section .section-title p{
-  max-width:680px;
-  line-height:1.65;
-}
-
-.analysis-inline{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:clamp(18px,4vw,45px);
-  align-items:start;
-}
-
-.analysis-inline-copy,
-.analysis-inline-images figure{
-  background:white;
-  border:1px solid var(--swim-line);
-  border-radius:24px;
-  overflow:hidden;
-}
-
-.analysis-inline-copy{padding:clamp(22px,3vw,40px);}
-
-.analysis-inline-copy h3{
-  font-size:clamp(1.6rem,3vw,2.7rem);
-  margin:14px 0 25px;
-  letter-spacing:-.045em;
-  line-height:1.12;
-}
-
-.analysis-steps{
-  padding:0;
-  margin:0;
-  list-style:none;
-  display:grid;
-  gap:16px;
-}
-
-.analysis-steps li{
-  display:grid;
-  gap:6px;
-  padding-bottom:16px;
-  border-bottom:1px solid var(--swim-line);
-}
-
-.analysis-steps li strong{font-size:.94rem}
-.analysis-steps li span{font-size:.9rem;line-height:1.6;opacity:.75}
-
-.analysis-disclaimer{
-  font-size:.77rem;
-  line-height:1.6;
-  margin:20px 0 0;
-}
-
-.analysis-inline-images{display:grid;gap:16px;}
-.analysis-inline-images figure{margin:0;}
-
-.analysis-inline-images img{
-  display:block;
-  width:100%;
-  height:clamp(210px,25vw,320px);
-  object-fit:contain;
-  background:#eae9e3;
-  padding:12px;
-}
-
-.analysis-inline-images figcaption{
-  padding:16px 20px;
-  font-weight:750;
-  font-size:.85rem;
-}
-
-/* TARJETAS 360 */
-
-.swim-flip{
-  perspective:1600px;
-  min-width:0;
-}
-
-.swim-flip-inner{
-  display:grid;
-  transform-style:preserve-3d;
-  transition:transform .8s cubic-bezier(.2,.75,.2,1);
-  height:100%;
-}
-
-.swim-flip.is-flipped .swim-flip-inner{
-  transform:rotateY(180deg);
-}
-
-.swim-face{
-  grid-area:1/1;
-  min-width:0;
-  min-height:0;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  border-radius:24px;
-  padding:clamp(22px,3vw,32px);
-  background:#fff;
-  border:1px solid var(--swim-line);
-  overflow:hidden;
-}
-
-.swim-face.swim-back{
-  transform:rotateY(180deg);
-  background:#22211e;
-  color:white;
-  border-color:#22211e;
-}
-
-.swim-face.swim-back p,
-.swim-face.swim-back li{color:#e0dfdb;}
-
-.swim-face h3{
-  font-size:clamp(1.4rem,2.5vw,2rem);
-  line-height:1.1;
-  margin:20px 0 12px;
-}
-
-.swim-face p{line-height:1.65}
-
-.swim-flip-btn{
-  border:1px solid currentColor;
-  background:transparent;
-  color:inherit;
-  border-radius:999px;
-  padding:12px 16px;
-  font:inherit;
-  font-size:.72rem;
+.hero-tag,
+.eyebrow{
+  display:inline-block;
+  font-size:10px;
   font-weight:800;
-  letter-spacing:.035em;
-  cursor:pointer;
-  text-align:center;
-  transition:background .2s,transform .2s;
+  letter-spacing:.17em;
+  text-transform:uppercase;
 }
 
-.swim-flip-btn:hover{
-  transform:translateY(-2px);
-  background:rgba(127,127,127,.1);
-}
-
-.swim-flip-btn:focus-visible{
-  outline:3px solid var(--swim-yellow);
-  outline-offset:3px;
-}
-
-.swim-face>.swim-flip-btn{margin-top:auto}
-
-.swim-flip-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:auto;
-  padding-top:20px;
-}
-
-.swim-method-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:stretch;
-}
-
-.method-flip .swim-face{min-height:330px}
-.method-flip .num{font-weight:850;font-size:.77rem;}
-
-.swim-explore-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-
-.explore-flip .swim-face{
-  min-height:clamp(340px,38vw,480px);
-  justify-content:space-between;
-}
-
-#explora .explore-flip .swim-front{
-  background-image:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.8)),var(--card-image);
-  background-size:cover;
-  background-position:center;
-  color:white;
-}
-
-#explora .explore-flip.card-direction{
-  --card-image:url('img/nova 10.jpg');
-}
-
-#explora .explore-flip .swim-face p{color:inherit}
-
-#explora .explore-flip .swim-face h3{
-  font-size:clamp(1.9rem,3vw,3rem);
-}
-
-.plan-flip .swim-face{
-  padding:0;
-  min-height:560px;
-}
-
-.plan-flip .swim-front>:not(.swim-plan-photo),
-.plan-flip .swim-back>*{
-  margin-left:24px;
-  margin-right:24px;
-}
-
-.plan-flip .swim-front>.swim-flip-btn{
-  margin-top:auto;
+.hero-tag{
+  color:var(--sw-yellow);
   margin-bottom:24px;
 }
 
-.plan-flip .swim-back{padding:28px 0;}
-
-.plan-flip .swim-back .swim-flip-actions{margin-bottom:0;}
-
-.plan-flip .swim-front h3,
-.plan-flip .swim-back h3{margin-top:15px;}
-
-.plan-flip .plan-benefits{
-  padding-left:20px;
-  max-height:210px;
-  overflow:auto;
-  font-size:.83rem;
-  line-height:1.55;
+.hero h1{
+  font-size:clamp(48px,8vw,94px);
+  line-height:.98;
+  letter-spacing:-.075em;
+  margin:0 0 24px;
+  font-weight:900;
 }
 
-.swim-plan-photo{
-  width:100%;
-  height:185px;
-  overflow:hidden;
-  background:#eae9e3;
-  margin-bottom:20px;
+.hero-intro{
+  font-size:clamp(15px,1.5vw,18px);
+  line-height:1.7;
+  max-width:510px;
+  color:rgba(255,255,255,.78);
 }
 
-.swim-plan-photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .45s;
-}
-
-.swim-plan-points{
-  padding-left:20px;
-  display:grid;
-  gap:12px;
-  font-size:.87rem;
-  line-height:1.5;
-}
-
-#coach .coach-flip .swim-face{
-  min-height:410px;
-  padding:clamp(28px,5vw,55px);
-  background:#111;
-  color:#fff;
-  border-color:#111;
-}
-
-#coach .coach-flip .swim-back{background:#262520}
-
-#coach .coach-flip .swim-face h2{
-  font-size:clamp(2.1rem,4.5vw,3.8rem);
-  line-height:1.08;
-  max-width:750px;
-  margin:15px 0;
-}
-
-#coach .coach-flip .swim-face p{
-  color:#d2d2d2;
-  max-width:780px;
-}
-
-#coach .coach-flip .eyebrow{color:var(--swim-yellow)}
-
-.coach-principles{
-  display:grid;
-  gap:10px;
-  padding-left:20px;
-  max-width:820px;
-  line-height:1.55;
-}
-
-.wa-plan-cta{
+.hero-actions{
   display:flex;
-  justify-content:space-between;
-  align-items:center;
+  flex-wrap:wrap;
   gap:12px;
-  width:100%;
-  padding:16px;
-  margin:0 0 14px;
-  border:1px solid #e5c000;
-  border-radius:16px;
-  background:#FFD200;
-  color:#111;
-  text-align:left;
-  cursor:pointer;
+  margin-top:32px;
 }
 
-.wa-plan-cta strong,.wa-plan-cta small{display:block}
-.wa-plan-cta strong{font-size:12px;font-weight:850}
-.wa-plan-cta small{font-size:11px;margin-top:4px}
+/* BUTTONS */
 
-.wa-faq-link{
-  display:block;
-  width:100%;
-  padding:10px 0 16px;
-  border:0;
-  background:none;
-  color:#111;
-  font-size:11px;
+.btn{
+  min-height:50px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:0 25px;
+  border:1px solid var(--sw-ink);
+  background:var(--sw-ink);
+  color:white;
+  font-size:10px;
   font-weight:800;
-  text-align:left;
-  cursor:pointer;
+  letter-spacing:.1em;
+  transition:transform .2s,background .2s;
+  border-radius:5px;
 }
 
-.wa-float{z-index:60}
-.wa-chat{z-index:61}
+.btn:hover{transform:translateY(-2px)}
 
-/* COACH */
-
-.coach-pill{
-  font:inherit;
-  text-align:left;
-  cursor:pointer;
-  border:1px solid var(--line, #e6e2d9);
-  max-width:100%;
+.btn-outline{
+  background:transparent;
+  color:var(--sw-ink);
 }
 
-.swim-direction-card{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:24px;
-  min-height:340px;
-  padding:clamp(26px,4vw,44px);
-  border-radius:26px;
-  overflow:hidden;
-  background:#171717;
-  color:#fff;
-  isolation:isolate;
+.hero .btn-outline{
+  color:white;
+  border-color:rgba(255,255,255,.6);
 }
 
-.swim-direction-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:linear-gradient(100deg,rgba(0,0,0,.84),rgba(0,0,0,.35)),var(--card-image, url('img/nova 10.jpg')) center/cover no-repeat;
+.btn-yellow{
+  background:var(--sw-yellow);
+  color:#151515;
+  border-color:var(--sw-yellow);
 }
 
-.swim-direction-card h3{
-  color:#fff;
-  font-size:clamp(1.8rem,4vw,3rem);
-  margin:12px 0;
+.btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
 }
 
-.swim-direction-card p{color:#eee;max-width:540px;}
-.swim-direction-card .swim-flip-btn{align-self:flex-start}
+/* SECTIONS */
 
-.swim-coach-modal-head{
-  display:flex;
-  align-items:center;
-  gap:22px;
-  margin:24px 0;
-  padding:20px;
-  border:1px solid var(--line,#e6e2d9);
-  border-radius:22px;
-  background:#fff;
+.section{
+  padding:100px 0;
 }
 
-.swim-coach-modal-head img{
-  width:112px;
-  height:112px;
-  border-radius:18px;
-  object-fit:cover;
-  flex-shrink:0;
+.section-head{
+  max-width:760px;
+  margin-bottom:48px;
 }
 
-.swim-coach-modal-head h3{margin:0 0 8px;font-size:1.4rem;}
-.swim-coach-modal-head p{margin:0}
+.section-head .eyebrow,
+.eyebrow{color:#8b762d}
 
-.swim-coach-services{
+.section-head h2{
+  font-size:clamp(35px,5vw,58px);
+  line-height:1.04;
+  letter-spacing:-.065em;
+  margin:18px 0;
+}
+
+.section-head p{
+  color:var(--sw-muted);
+  line-height:1.8;
+  font-size:15px;
+  max-width:680px;
+}
+
+/* BENEFITS BAR */
+
+.benefits-bar{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  padding:0;
-  margin:18px 0 26px;
-  list-style:none;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--sw-line);
+  border-bottom:1px solid var(--sw-line);
 }
 
-.swim-coach-services li{
-  padding:18px;
-  border:1px solid var(--line,#e6e2d9);
-  border-radius:16px;
-  background:#fff;
-  line-height:1.55;
+.benefit-item{
+  padding:27px 18px;
+  border-right:1px solid var(--sw-line);
 }
 
-.swim-coach-services strong{
+.benefit-item:last-child{border:0}
+
+.benefit-item strong{
   display:block;
-  margin-bottom:5px;
-  color:#111;
+  font-size:12px;
+  letter-spacing:.05em;
+  margin-bottom:8px;
 }
 
-/* GALERÍA DE ANÁLISIS */
-
-.analysis-section .analysis-inline{display:block}
-
-.analysis-section .analysis-inline-images{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-  max-width:100%;
-}
-
-.swim-process-card::before{
-  background:linear-gradient(100deg,rgba(0,0,0,.88),rgba(0,0,0,.45)),url('img/chaps.22.JPG') center/cover no-repeat;
-}
-
-.swim-analysis-modal{
-  max-width:850px;
-  margin-top:24px;
-  padding:clamp(22px,4vw,38px);
-  background:#fff;
-  border:1px solid var(--swim-line,#e6e2d9);
-  border-radius:24px;
-}
-
-.swim-analysis-modal h3{font-size:clamp(1.5rem,3vw,2.4rem);}
-
-/* NAVEGACIÓN Y PROGRAMAS */
-
-.nav-image-label{display:none}
-
-.swim-simple-plan{
-  padding:0;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  border:1px solid var(--swim-line,#e6e2d9);
-  border-radius:24px;
-  background:#fff;
-  min-width:0;
-  transition:transform .3s ease,box-shadow .3s ease;
-}
-
-.swim-simple-plan:hover{
-  transform:translateY(-5px);
-  box-shadow:0 18px 40px #00000012;
-}
-
-.swim-simple-plan .swim-plan-photo{
-  position:relative;
-  isolation:isolate;
-  flex:0 0 auto;
-  width:100%;
-  height:auto;
-  aspect-ratio:4 / 3;
-  margin:0;
-  padding:0;
-  overflow:hidden;
-  border-radius:23px 23px 0 0;
-  background:#eae9e3;
-}
-
-.swim-simple-plan .swim-plan-photo img{
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:none;
-  margin:0;
-  padding:0;
-  border-radius:0;
-  object-fit:cover;
-  object-position:center;
-  transform:scale(1);
-  transition:transform .65s cubic-bezier(.2,.65,.3,1);
-}
-
-.swim-simple-plan .swim-plan-photo::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(
-    to bottom,
-    rgba(255,255,255,0) 66%,
-    rgba(255,255,255,.12) 76%,
-    rgba(255,255,255,.55) 89%,
-    #fff 100%
-  );
-}
-
-@media (hover:hover) and (pointer:fine){
-  .swim-simple-plan:hover .swim-plan-photo img{transform:scale(1.035);}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .swim-simple-plan,
-  .swim-simple-plan .swim-plan-photo img{transition:none;}
-
-  .swim-simple-plan:hover,
-  .swim-simple-plan:hover .swim-plan-photo img{transform:none;}
-}
-
-.swim-simple-plan-body{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  flex:1;
-  padding:25px;
-  gap:12px;
-}
-
-.swim-simple-plan-body h3{
-  margin:0;
-  font-size:clamp(1.6rem,2.6vw,2.3rem);
-}
-
-.swim-simple-plan-body p{margin:0}
-
-.swim-simple-plan-body .plan-benefits{
-  padding-left:19px;
-  margin:4px 0 18px;
+.benefit-item span{
+  font-size:12px;
+  color:var(--sw-muted);
   line-height:1.6;
 }
 
-.swim-simple-plan-body .swim-flip-btn{margin-top:auto}
+/* PROGRAMAS */
 
-.swim-simple-plan .plan-recommended{
-  display:inline-block;
-  padding:5px 10px;
-  border-radius:999px;
-  background:#FFD200;
-  color:#111;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.05em;
-}
+.plans{background:#efeee8}
 
-.swim-process-gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-  margin-top:28px;
-}
-
-.swim-process-gallery figure{
-  min-width:0;
-  margin:0;
-  padding:0;
-  overflow:hidden;
-  border:1px solid var(--swim-line,#e6e2d9);
-  border-radius:18px;
-  background:white;
-}
-
-.analysis-inline-images.swim-process-gallery img{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:4 / 3;
-  max-width:none;
-  margin:0;
-  padding:0;
-  border:0;
-  border-radius:0;
-  object-fit:cover;
-  object-position:center;
-  background:#eae9e3;
-}
-
-.analysis-inline-images.swim-process-gallery figcaption{
-  position:relative;
-  margin:0;
-  background:#fff;
-}
-
-.swim-process-gallery figcaption{
-  padding:14px 18px;
-  font-size:.85rem;
-  font-weight:750;
-}
-
-/* =========================================
-   PLANES · TARJETAS 360°
-   FRENTE: TODA LA INFORMACIÓN
-   REVERSO: ÚNICAMENTE PRECIO Y ACCIONES
-========================================= */
-
-#programas .plan-grid{
+.plan-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
+  gap:20px;
   align-items:stretch;
 }
 
-#programas .plan-flip{
-  min-width:0;
-  height:100%;
-}
-
-#programas .plan-flip-inner{
-  min-height:680px;
-}
-
-#programas .plan-flip .swim-face{
-  min-height:680px;
-  height:100%;
-  padding:28px;
-  border-radius:24px;
-}
-
-/* FRENTE · INFORMACIÓN COMPLETA */
-
-#programas .plan-flip .swim-front{
-  background:#fff;
-  color:#111;
+.plan-card{
+  background:white;
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  border-radius:var(--sw-radius);
   overflow:hidden;
-}
-
-#programas .plan-flip .swim-front .plan-top{
-  display:block;
-  font-size:.7rem;
-  line-height:1.5;
-  font-weight:850;
-  letter-spacing:.075em;
-  color:#777;
-}
-
-#programas .plan-flip .swim-front .plan-recommended{
-  margin-top:15px;
-}
-
-#programas .plan-flip .swim-front h3{
-  margin:19px 0 9px;
-  font-size:clamp(1.8rem,2.5vw,2.45rem);
-  line-height:1;
-  letter-spacing:-.055em;
-  color:#111;
-}
-
-#programas .plan-flip .swim-front p{
-  margin:0 0 17px;
-  color:#555;
-  font-size:.88rem;
-  line-height:1.55;
-}
-
-/* BENEFICIOS AL FRENTE */
-
-#programas .plan-flip .swim-front .plan-benefits{
-  display:grid;
-  gap:9px;
-  width:100%;
-  max-height:none;
-  overflow:visible;
-  padding:0 0 0 18px;
-  margin:0;
-  color:#333;
-  font-size:.78rem;
-  line-height:1.45;
-}
-
-#programas .plan-flip .swim-front .plan-benefits li{
-  padding-left:2px;
-  color:#444;
-}
-
-#programas .plan-flip .swim-front .swim-flip-btn{
-  width:100%;
-  min-height:47px;
-  margin-top:auto;
-  padding:13px 15px;
-  background:#111;
-  border-color:#111;
-  color:#fff;
-}
-
-#programas .plan-flip .swim-front .swim-flip-btn:hover{
-  background:#333;
-}
-
-/* REVERSO · SOLO PRECIO Y CONTRATACIÓN */
-
-#programas .plan-flip .swim-back{
-  background:#171717;
-  color:#fff;
-  border-color:#171717;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:32px;
-  text-align:center;
-}
-
-#programas .plan-flip .swim-back .plan-back-price{
-  display:block;
-  width:100%;
-  margin:0 0 35px;
-  color:#FFD200;
-  font-size:clamp(2.7rem,4vw,3.8rem);
-  font-weight:850;
-  line-height:1;
-  letter-spacing:-.065em;
-}
-
-#programas .plan-flip .swim-back .plan-back-price small{
-  display:block;
-  margin-top:12px;
-  color:#aaa;
-  font-size:.7rem;
-  font-weight:750;
-  letter-spacing:.13em;
-}
-
-#programas .plan-flip .plan-back-actions{
-  display:flex;
-  flex-direction:column;
-  gap:11px;
-  width:100%;
-  max-width:280px;
-  margin:0;
-}
-
-#programas .plan-flip .plan-back-actions a{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  width:100%;
-  min-height:49px;
-  padding:14px 12px;
-  border:1px solid #FFD200;
-  border-radius:999px;
-  background:#FFD200;
-  color:#111;
-  font-size:.7rem;
-  font-weight:850;
-  letter-spacing:.04em;
-  text-align:center;
-  text-decoration:none;
-  transition:background .2s,transform .2s;
-}
-
-#programas .plan-flip .plan-back-actions a:hover{
-  background:#f0c600;
-  transform:translateY(-2px);
-}
-
-#programas .plan-flip .plan-back-actions button{
-  width:100%;
-  min-height:45px;
-  padding:11px;
-  border:1px solid #666;
-  border-radius:999px;
-  background:transparent;
-  color:#fff;
-  font:inherit;
-  font-size:.68rem;
-  font-weight:800;
-  cursor:pointer;
-}
-
-#programas .plan-flip .plan-back-actions button:hover{
-  background:#ffffff12;
-}
-
-/* RECOMENDADO */
-
-#programas .plan-flip .plan-recommended{
-  display:inline-flex;
-  align-items:center;
-  padding:6px 11px;
-  border-radius:999px;
-  background:#FFD200;
-  color:#111;
-  font-size:.62rem;
-  font-weight:850;
-  letter-spacing:.07em;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1100px){
-  #programas .plan-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  #programas .plan-flip-inner,
-  #programas .plan-flip .swim-face{
-    min-height:680px;
-  }
-}
-
-@media(max-width:900px){
-  .swim-method-grid{grid-template-columns:1fr}
-  .method-flip .swim-face{min-height:240px}
-  .analysis-inline{grid-template-columns:1fr}
-  .analysis-inline-images{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .analysis-inline-images img{height:230px}
-}
-
-@media(max-width:680px){
-  .swim-explore-grid{grid-template-columns:1fr}
-  .analysis-inline-images{grid-template-columns:1fr}
-  .analysis-inline-images img{height:260px}
-  .wa-chat{max-height:85dvh}
-
-  #programas .plan-grid{
-    grid-template-columns:1fr;
-    gap:16px;
-  }
-
-  #programas .plan-flip-inner,
-  #programas .plan-flip .swim-face{
-    min-height:0;
-    height:100%;
-  }
-
-  #programas .plan-flip .swim-face{
-    padding:26px;
-  }
-
-  #programas .plan-flip .swim-front{
-    min-height:620px;
-  }
-
-  #programas .plan-flip .swim-front h3{
-    font-size:2rem;
-  }
-
-  #programas .plan-flip .swim-front p{
-    font-size:.9rem;
-  }
-
-  #programas .plan-flip .swim-front .plan-benefits{
-    gap:10px;
-    font-size:.82rem;
-    line-height:1.5;
-  }
-
-  #programas .plan-flip .swim-back{
-    min-height:400px;
-  }
-
-  #programas .plan-flip .swim-back .plan-back-price{
-    font-size:3.2rem;
-  }
-}
-
-@media(max-width:650px){
-  .swim-process-gallery{grid-template-columns:1fr}
-  .swim-simple-plan .swim-plan-photo{aspect-ratio:16 / 11}
-  .swim-coach-services{grid-template-columns:1fr}
-  .swim-coach-modal-head{align-items:flex-start;gap:14px;padding:14px}
-  .swim-coach-modal-head img{width:76px;height:76px}
-  .swim-direction-card{min-height:310px}
-}
-
-@media(max-width:400px){
-  #programas .plan-flip .swim-front{
-    padding:22px;
-    min-height:650px;
-  }
-
-  #programas .plan-flip .swim-front .plan-benefits{
-    font-size:.77rem;
-  }
-
-  #programas .plan-flip .swim-back{
-    padding:24px;
-  }
-}
-
-@media(max-width:900px){
-  .nav.open>a{
-    border-bottom:1px solid rgba(17,17,17,.12);
-    padding-block:18px;
-  }
-
-  .nav.open>a:first-child{
-    border-top:1px solid rgba(17,17,17,.12);
-  }
-
-  .nav.open .nav-image{margin-top:18px}
-
-  .nav.open .nav-image-label{
-    display:block;
-    font-size:.75rem;
-    font-weight:800;
-    letter-spacing:.12em;
-    margin-bottom:12px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  .swim-flip-inner,
-  .swim-plan-photo img{transition:none!important;}
-}
-
-/* =========================================
-   AJUSTE VISUAL · PLANES
-========================================= */
-
-.plan-flip .swim-front {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  padding: 30px 26px;
-  gap: 18px;
-}
-
-.plan-flip .plan-front-benefits {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.plan-flip .swim-flip-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  width: fit-content;
-  min-width: 150px;
-  min-height: 44px;
-  padding: 11px 24px;
-  margin: auto auto 4px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  line-height: 1;
-  white-space: nowrap;
-  box-sizing: border-box;
-  transition: background .25s ease, color .25s ease,
-              transform .25s ease;
-}
-
-.plan-flip .swim-flip-btn:hover {
-  transform: translateY(-2px);
-}
-
-/* =========================================
-   ENCUENTRA TU PLAN · CÁPSULA BLANCA
-========================================= */
-
-.hero .btn-outline[data-modal="survey"] {
-  background: #fff;
-  color: #111;
-  border: 1px solid #fff;
-  border-radius: 999px;
-}
-
-.hero .btn-outline[data-modal="survey"]:hover {
-  background: #f0f0ed;
-  color: #111;
-  border-color: #f0f0ed;
-}
-
-/* =========================================
-   SWIM · INTEGRACIÓN FINAL DE PLANES
-========================================= */
-
-/* IMAGEN EN EL REVERSO · JUNTO AL PRECIO */
-
-#programas .plan-flip .plan-back-photo{
+  box-shadow:0 8px 35px rgba(0,0,0,.035);
+  transition:transform .3s,box-shadow .3s;
   position:relative;
-  display:block;
-  flex:0 0 auto;
-  width:100%;
-  height:220px;
-  margin:0 0 30px;
-  overflow:hidden;
-  border-radius:17px;
-  background:#292929;
-  box-sizing:border-box;
 }
 
-#programas .plan-flip .plan-back-photo img{
-  display:block;
+.plan-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--sw-shadow);
+}
+
+.plan-card.recommended{
+  outline:2px solid var(--sw-yellow);
+}
+
+.plan-photo{
+  height:245px;
+  position:relative;
+  overflow:hidden;
+  background:#ddd;
+}
+
+.plan-photo img{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center;
-  border-radius:17px;
+  transition:transform .5s;
 }
 
-/* PRECIO */
-
-#programas .plan-flip .swim-back .plan-back-price{
-  margin:0 0 30px;
+.plan-card:hover .plan-photo img{
+  transform:scale(1.045);
 }
 
-/* BOTÓN VER PRECIO */
-
-#programas .plan-flip .swim-front .swim-flip-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  align-self:center;
-  width:min(100%,190px);
-  min-width:0;
-  min-height:48px;
-  margin-top:auto;
-  margin-bottom:0;
-  padding:13px 22px;
-  border:1px solid #111;
-  border-radius:999px;
-  background:#111;
-  color:#fff;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.12em;
-  line-height:1;
-  text-align:center;
-  white-space:nowrap;
-  box-sizing:border-box;
-  transition:background .25s ease,transform .25s ease;
-}
-
-#programas .plan-flip .swim-front .swim-flip-btn:hover{
-  background:#333;
-  transform:translateY(-2px);
-}
-
-/* RECOMENDADO · ETIQUETA LATERAL */
-
-#programas .plan-flip .swim-front.is-recommended{
-  position:relative;
-}
-
-#programas .plan-flip .swim-front.is-recommended::after{
-  content:"RECOMENDADO";
+.plan-photo:after{
+  content:"";
   position:absolute;
-  top:25px;
-  right:0;
-  z-index:5;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:29px;
-  padding:0 13px;
-  background:#FFD200;
-  color:#111;
-  border-radius:5px 0 0 5px;
+  inset:40% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.48));
+}
+
+.plan-number{
+  position:absolute;
+  z-index:2;
+  top:18px;
+  left:20px;
+  color:white;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+
+.plan-label{
+  position:absolute;
+  z-index:2;
+  right:15px;
+  top:15px;
+  background:var(--sw-yellow);
+  padding:9px 12px;
   font-size:9px;
   font-weight:900;
-  letter-spacing:.09em;
+  letter-spacing:.1em;
+}
+
+.plan-body{
+  padding:27px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.plan-category{
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.13em;
+  color:#927a31;
+}
+
+.plan-body h3{
+  font-size:34px;
+  letter-spacing:-.06em;
+  margin:12px 0;
+}
+
+.plan-description{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--sw-muted);
+  min-height:65px;
+}
+
+.plan-price{
+  margin:22px 0;
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:-.06em;
+}
+
+.plan-price small{
+  display:block;
+  font-size:10px;
+  letter-spacing:.1em;
+  color:var(--sw-muted);
+  margin-top:5px;
+  font-weight:700;
+}
+
+.plan-benefits{
+  list-style:none;
+  padding:0;
+  margin:0 0 25px;
+}
+
+.plan-benefits li{
+  padding:11px 0;
+  border-bottom:1px solid var(--sw-line);
+  font-size:12px;
+  line-height:1.5;
+  display:flex;
+  gap:10px;
+}
+
+.plan-benefits li:before{
+  content:"✓";
+  font-weight:900;
+  color:#9a812b;
+}
+
+.plan-actions{
+  display:grid;
+  gap:9px;
+  margin-top:auto;
+}
+
+.plan-actions .btn{width:100%}
+
+.plan-details-button{
+  border:0;
+  background:transparent;
+  padding:12px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* SPECIALTIES */
+
+.specialties{
+  background:#171717;
+  color:white;
+}
+
+.specialties .section-head p{
+  color:rgba(255,255,255,.6);
+}
+
+.specialties .section-head .eyebrow{color:var(--sw-yellow)}
+
+.specialty-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.specialty-card{
+  position:relative;
+  min-height:330px;
+  overflow:hidden;
+  background:#292929;
+  border-radius:var(--sw-radius);
+  display:flex;
+  align-items:flex-end;
+}
+
+.specialty-card img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.7;
+  transition:transform .6s;
+}
+
+.specialty-card:hover img{transform:scale(1.05)}
+
+.specialty-card:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 85%);
+}
+
+.specialty-info{
+  position:relative;
+  z-index:2;
+  padding:28px;
+}
+
+.specialty-info span{
+  color:var(--sw-yellow);
+  font-size:10px;
+  letter-spacing:.12em;
+  font-weight:800;
+}
+
+.specialty-info h3{
+  font-size:30px;
+  letter-spacing:-.05em;
+  margin:10px 0;
+}
+
+.specialty-info p{
+  color:rgba(255,255,255,.75);
+  font-size:13px;
+  line-height:1.6;
+  max-width:420px;
+  margin:0;
+}
+
+/* ANALYSIS */
+
+.analysis-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.analysis-gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.analysis-gallery img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+.analysis-gallery img:last-child{
+  margin-top:45px;
+}
+
+.analysis-copy h2{
+  font-size:clamp(38px,5vw,57px);
+  line-height:1.03;
+  letter-spacing:-.065em;
+  margin:17px 0;
+}
+
+.analysis-copy>p{
+  color:var(--sw-muted);
+  font-size:14px;
+  line-height:1.85;
+}
+
+.analysis-steps{
+  list-style:none;
+  padding:0;
+  margin:30px 0;
+}
+
+.analysis-steps li{
+  padding:16px 0;
+  border-bottom:1px solid var(--sw-line);
+  display:grid;
+  grid-template-columns:125px 1fr;
+  gap:12px;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.analysis-steps strong{
+  font-size:11px;
+}
+
+/* METHOD */
+
+.method{background:#eeede7}
+
+.method-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.method-card{
+  background:white;
+  padding:35px;
+  min-height:270px;
+  border-radius:var(--sw-radius);
+}
+
+.method-card .num{
+  font-size:12px;
+  font-weight:900;
+  color:#9c812b;
+  letter-spacing:.12em;
+}
+
+.method-card h3{
+  font-size:27px;
+  letter-spacing:-.05em;
+  margin:35px 0 14px;
+}
+
+.method-card p{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--sw-muted);
+}
+
+/* COACH */
+
+.coach-section{
+  background:white;
+}
+
+.coach-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.coach-photo{
+  height:560px;
+  width:100%;
+  object-fit:cover;
+  border-radius:var(--sw-radius);
+}
+
+.coach-copy h2{
+  font-size:clamp(42px,5vw,65px);
+  letter-spacing:-.07em;
   line-height:1;
-  box-shadow:0 3px 9px #00000012;
+  margin:17px 0;
 }
 
-#programas .plan-flip .swim-front.is-recommended .plan-top{
-  max-width:calc(100% - 112px);
+.coach-copy p{
+  font-size:14px;
+  color:var(--sw-muted);
+  line-height:1.85;
 }
 
-/* ENCUENTRA TU PLAN · CÁPSULA BLANCA */
-
-.hero .hero-actions .btn-outline[data-modal="survey"]{
-  background:#fff;
-  color:#111;
-  border:1px solid #fff;
-  border-radius:999px;
+.coach-facts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:30px 0;
 }
 
-.hero .hero-actions .btn-outline[data-modal="survey"]:hover{
-  background:#eee;
-  border-color:#eee;
-  color:#111;
+.coach-facts div{
+  border-top:1px solid var(--sw-line);
+  padding-top:15px;
+}
+
+.coach-facts strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.coach-facts span{
+  font-size:11px;
+  color:var(--sw-muted);
+  line-height:1.6;
+}
+
+/* CTA */
+
+.final-cta{
+  background:var(--sw-yellow);
+  padding:80px 0;
+}
+
+.final-cta-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.final-cta h2{
+  font-size:clamp(35px,5vw,55px);
+  letter-spacing:-.07em;
+  line-height:1;
+  margin:15px 0;
+}
+
+.final-cta p{
+  font-size:13px;
+  line-height:1.7;
+  max-width:500px;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#171717;
+  color:white;
+  padding:75px 0 25px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr 1fr;
+  gap:35px;
+}
+
+.footer-brand img{
+  width:80px;
+  max-height:80px;
+  object-fit:contain;
+}
+
+.footer-brand p{
+  font-size:12px;
+  line-height:1.8;
+  color:rgba(255,255,255,.6);
+}
+
+.footer h3{
+  font-size:10px;
+  letter-spacing:.13em;
+  margin-bottom:22px;
+}
+
+.footer a,.footer button{
+  display:block;
+  color:rgba(255,255,255,.65);
+  font-size:11px;
+  padding:7px 0;
+  background:none;
+  border:0;
+  text-align:left;
+}
+
+.footer a:hover,.footer button:hover{color:white}
+
+.footer-bottom{
+  margin-top:55px;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  color:rgba(255,255,255,.45);
+  font-size:10px;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:500;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.open{display:flex}
+
+.modal-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(5px);
+}
+
+.modal-dialog{
+  position:relative;
+  z-index:2;
+  width:min(680px,100%);
+  max-height:88vh;
+  overflow-y:auto;
+  background:var(--sw-paper);
+  border-radius:20px;
+  padding:clamp(25px,5vw,48px);
+  box-shadow:0 30px 100px rgba(0,0,0,.25);
+}
+
+.modal-close{
+  position:sticky;
+  float:right;
+  top:0;
+  margin-top:-10px;
+  margin-right:-10px;
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:#e6e4dc;
+  font-size:23px;
+  z-index:5;
+}
+
+.modal h2{
+  font-size:clamp(32px,6vw,48px);
+  line-height:1;
+  letter-spacing:-.07em;
+  margin:20px 0;
+}
+
+.modal p{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--sw-muted);
+}
+
+.modal .lead{font-size:14px}
+
+.modal-section{
+  margin:30px 0;
+}
+
+.modal-section h3{
+  font-size:15px;
+  margin-top:28px;
+}
+
+.detail-list{
+  list-style:none;
+  padding:0;
+}
+
+.detail-list li{
+  display:flex;
+  gap:15px;
+  border-bottom:1px solid var(--sw-line);
+  padding:15px 0;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.detail-list li span{
+  font-weight:900;
+  color:#9b812d;
+}
+
+.modal-price{
+  background:#eae8df;
+  padding:25px;
+  margin:25px 0;
+}
+
+.modal-price span{
+  display:block;
+  font-size:10px;
+  letter-spacing:.1em;
+}
+
+.modal-price strong{
+  font-size:35px;
+  display:block;
+  margin-top:10px;
+}
+
+.modal-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.modal-actions>*{flex:1}
+
+/* SURVEY */
+
+.progress{
+  height:4px;
+  background:#deddd5;
+  margin:25px 0;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--sw-yellow);
+  transition:width .2s;
+}
+
+.question-title{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  margin:25px 0;
+}
+
+.options{
+  display:grid;
+  gap:9px;
+}
+
+.option{
+  background:white;
+  border:1px solid var(--sw-line);
+  padding:17px;
+  text-align:left;
+  font-size:12px;
+  border-radius:7px;
+}
+
+.option.selected{
+  border:2px solid var(--sw-ink);
+  background:#f0eddf;
+}
+
+.survey-footer{
+  display:flex;
+  gap:10px;
+  margin-top:30px;
+}
+
+.survey-footer button{flex:1}
+
+.result{
+  background:white;
+  padding:27px;
+  border-radius:12px;
+  margin:25px 0;
+}
+
+.result h3{
+  font-size:35px;
+  letter-spacing:-.06em;
+  margin:12px 0;
+}
+
+.result .plan-price{
+  font-size:30px;
+}
+
+/* FAQ */
+
+.faq-list{margin-top:30px}
+
+.faq-item{
+  border-bottom:1px solid var(--sw-line);
+}
+
+.faq-question{
+  border:0;
+  width:100%;
+  background:none;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:20px 0;
+  text-align:left;
+  font-size:12px;
+  font-weight:800;
+}
+
+.faq-answer{display:none;padding:0 0 15px}
+.faq-item.open .faq-answer{display:block}
+
+/* PLAN SELECTOR */
+
+.modal-plan-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:25px 0;
+}
+
+.modal-plan{
+  border:1px solid var(--sw-line);
+  background:white;
+  padding:18px 12px;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  gap:10px;
+}
+
+.modal-plan strong{font-size:20px}
+.modal-plan b{font-size:16px}
+.modal-plan span{font-size:9px;color:var(--sw-muted)}
+
+/* LEGAL */
+
+.legal-text h3{
+  font-size:13px;
+  margin-top:27px;
+}
+
+.legal-text p{
+  font-size:12px;
+}
+
+/* WHATSAPP */
+
+.wa-float{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:300;
+  border:0;
+  background:#171717;
+  color:white;
+  border-radius:50px;
+  padding:16px 22px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.12em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+
+.wa-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#5fd18a;
+}
+
+.wa-chat{
+  position:fixed;
+  z-index:301;
+  right:24px;
+  bottom:90px;
+  width:min(365px,calc(100% - 30px));
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 15px 65px rgba(0,0,0,.22);
+}
+
+.wa-chat[hidden]{display:none}
+
+.wa-head{
+  background:#171717;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.wa-head small,.wa-head strong,.wa-head span{display:block}
+.wa-head small{color:var(--sw-yellow);font-size:9px;letter-spacing:.12em}
+.wa-head strong{margin:8px 0;font-size:15px}
+.wa-head span{font-size:11px;color:#aaa}
+
+.wa-head button{
+  background:none;
+  border:0;
+  color:white;
+  font-size:24px;
+}
+
+.wa-content{padding:20px}
+
+.wa-message{
+  background:#f1f0ea;
+  padding:15px;
+  border-radius:10px;
+}
+
+.wa-message strong{font-size:11px}
+.wa-message p{font-size:12px;line-height:1.7}
+
+.wa-label{
+  display:block;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.1em;
+  margin:22px 0 10px;
+}
+
+.wa-suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.wa-suggestions button{
+  border:1px solid var(--sw-line);
+  background:white;
+  padding:10px;
+  font-size:10px;
+  border-radius:20px;
+}
+
+.wa-plan-cta{
+  width:100%;
+  margin:18px 0;
+  border:0;
+  background:#f1f0ea;
+  padding:15px;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.wa-plan-cta strong,.wa-plan-cta small{display:block}
+.wa-plan-cta strong{font-size:10px}
+.wa-plan-cta small{font-size:10px;color:var(--sw-muted);margin-top:6px}
+
+.wa-faq-link{
+  width:100%;
+  border:0;
+  background:none;
+  text-align:left;
+  padding:10px 0;
+  font-size:10px;
+  font-weight:800;
+}
+
+.wa-form label{
+  display:block;
+  font-size:9px;
+  font-weight:900;
+  margin:18px 0 8px;
+}
+
+.wa-form textarea{
+  width:100%;
+  border:1px solid var(--sw-line);
+  padding:12px;
+  resize:vertical;
+  border-radius:8px;
+  background:#faf9f5;
+  font:inherit;
+  font-size:12px;
+}
+
+.wa-send{
+  width:100%;
+  padding:15px;
+  margin-top:8px;
+  background:#171717;
+  color:white;
+  border:0;
+  font-size:10px;
+  font-weight:900;
+}
+
+.wa-note{
+  font-size:10px;
+  color:var(--sw-muted);
+  text-align:center;
+  line-height:1.6;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:680px){
+@media(max-width:900px){
 
-  #programas .plan-flip .swim-front.is-recommended::after{
-    top:22px;
-    min-height:27px;
-    padding:0 11px;
-    font-size:8px;
+  .nav{gap:17px}
+  .nav>a{font-size:9px}
+
+  .plan-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-card:last-child{grid-column:1/-1}
+
+  .coach-grid{gap:35px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+
+  .wrap{width:calc(100% - 36px)}
+
+  .header-inner{height:66px}
+  .logo img{width:95px}
+
+  .menu-toggle{display:block}
+
+  .nav{
+    display:none;
+    position:absolute;
+    top:66px;
+    left:0;
+    right:0;
+    background:var(--sw-paper);
+    padding:25px 22px 30px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    border-bottom:1px solid var(--sw-line);
   }
 
-  #programas .plan-flip .swim-front.is-recommended .plan-top{
-    max-width:calc(100% - 105px);
+  .nav.open{display:flex}
+
+  .nav>a{
+    font-size:12px;
+    padding:17px 0;
+    border-bottom:1px solid var(--sw-line);
   }
 
-  #programas .plan-flip .plan-back-photo{
-    height:190px;
-    margin-bottom:25px;
+  .hero{padding:14px 0 55px}
+
+  .hero-inner{
+    min-height:600px;
+    border-radius:17px;
+    padding:27px;
   }
 
-  #programas .plan-flip .swim-back{
-    min-height:460px;
-    padding:26px;
+  .hero h1{font-size:54px}
+
+  .hero-actions{
+    display:grid;
+    grid-template-columns:1fr;
   }
 
-}
+  .section{padding:70px 0}
 
-@media(max-width:400px){
-
-  #programas .plan-flip .plan-back-photo{
-    height:170px;
+  .benefits-bar{
+    grid-template-columns:1fr 1fr;
   }
 
+  .benefit-item:nth-child(2){border-right:0}
+  .benefit-item:nth-child(-n+2){border-bottom:1px solid var(--sw-line)}
+
+  .plan-grid{grid-template-columns:1fr}
+  .plan-card:last-child{grid-column:auto}
+
+  .plan-photo{height:225px}
+  .plan-body{padding:24px}
+
+  .specialty-grid{grid-template-columns:1fr}
+  .specialty-card{min-height:290px}
+
+  .analysis-grid,.coach-grid{grid-template-columns:1fr}
+
+  .analysis-gallery img{height:230px}
+  .analysis-gallery img:last-child{margin-top:25px}
+
+  .method-grid{grid-template-columns:1fr}
+  .method-card{min-height:220px}
+
+  .coach-photo{height:400px}
+
+  .final-cta-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
+
+  .footer-bottom{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .modal{padding:9px}
+  .modal-dialog{
+    max-height:94vh;
+    border-radius:14px;
+    padding:25px 20px;
+  }
+
+  .modal-plan-grid{grid-template-columns:1fr}
+
+  .modal-plan{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+  }
+
+  .modal-plan span:last-child{grid-column:1/-1}
+
+  .analysis-steps li{
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+
+  .wa-float{right:15px;bottom:15px}
+  .wa-chat{right:15px;bottom:80px}
 }
 
-/* =========================================
-   AJUSTE ÚNICO · PALOMITAS DE BENEFICIOS
-   TARJETAS FRONTALES DE PROGRAMAS
-========================================= */
-
-#programas .plan-flip .swim-front .plan-benefits{
-  list-style:none;
-  padding-left:0;
-}
-
-#programas .plan-flip .swim-front .plan-benefits li{
-  position:relative;
-  display:block;
-  padding-left:25px;
-  color:#444;
-}
-
-#programas .plan-flip .swim-front .plan-benefits li::before{
-  content:"✓";
-  position:absolute;
-  left:0;
-  top:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:17px;
-  height:17px;
-  color:#c6a500;
-  font-family:Arial, sans-serif;
-  font-size:15px;
-  font-weight:900;
-  line-height:1;
-}
-
-/* =========================================
-   BENEFICIOS · REVERSO DE PLANES
-   JUNTO A IMAGEN Y PRECIO
-========================================= */
-
-#programas .plan-flip .plan-back-benefits{
-  display:grid;
-  gap:7px;
-  width:100%;
-  padding:0;
-  margin:0 0 22px;
-  list-style:none;
-  text-align:left;
-  color:#e0dfdb;
-  font-size:.76rem;
-  line-height:1.4;
-}
-
-#programas .plan-flip .plan-back-benefits li{
-  position:relative;
-  padding-left:19px;
-  color:#e0dfdb;
-}
-
-#programas .plan-flip .plan-back-benefits li::before{
-  content:"✓";
-  position:absolute;
-  left:0;
-  top:0;
-  color:#FFD200;
-  font-weight:900;
-}
-
-#programas .plan-flip .swim-back .plan-back-price{
-  margin:0 0 25px;
-}
-
-@media(max-width:680px){
-  #programas .plan-flip .plan-back-benefits{
-    gap:6px;
-    font-size:.78rem;
-    margin-bottom:20px;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
-
 </style>
 </head>
 
 <body>
 
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
 <header class="header" id="inicio">
   <div class="wrap header-inner">
-    <a aria-label="SWIM inicio" class="logo" href="#inicio">
-      <img src="img/Logotipo tipográfico NOVA en negro.png" alt="SWIM" />
+
+    <a class="logo" href="#inicio" aria-label="SWIM inicio">
+      <img src="img/Logotipo tipográfico NOVA en negro.png" alt="SWIM">
     </a>
 
-    <nav aria-label="Navegación principal" class="nav" id="nav">
-      <a href="#metodo">MÉTODO</a>
-      <a href="#explora" data-modal="analysisProcess">ANÁLISIS</a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#inicio">INICIO</a>
       <a href="#programas">PROGRAMAS</a>
-      <a href="#inicio" data-modal="coach">COACH</a>
-
-      <div class="nav-image">
-        <span class="nav-image-label"></span>
-        <img alt="Entrenamiento de natación" decoding="async" src="img/Nadador feliz con botella y aletas.png"/>
-      </div>
+      <a href="#especialidades">ESPECIALIDADES</a>
+      <a href="#analisis">ANÁLISIS</a>
+      <a href="#metodo">MÉTODO</a>
+      <a href="#coach">COACH</a>
     </nav>
 
-    <button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menuToggle">☰</button>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menú"
+      aria-controls="nav"
+      aria-expanded="false"
+      type="button"
+    >☰</button>
+
   </div>
 </header>
 
 <main>
 
-<!-- PRESENTACIÓN -->
+<!-- =====================================================
+     HERO
+===================================================== -->
+
 <section class="hero">
   <div class="wrap hero-inner">
 
     <img
       class="hero-brand-image"
       src="img/nova 10.jpg"
-      alt="SWIM"
-    />
+      alt="Entrenamiento deportivo SWIM"
+      fetchpriority="high"
+    >
 
-    <h1>Entrenamiento.<br/>Rendimiento.<br/>Evolución.</h1>
+    <div class="hero-content">
 
-    <p class="hero-intro">
-      Te ayudo a entrenar con un plan personalizado, sesiones claras
-      y atención directa para avanzar hacia tus objetivos.
-    </p>
+      <span class="hero-tag">SWIM · PERFORMANCE TRAINING</span>
 
-    <div class="hero-actions">
-      <a class="btn" href="#programas">CONOCER PROGRAMAS</a>
-      <button class="btn btn-outline" data-modal="survey">ENCUENTRA TU PLAN</button>
+      <h1>
+        Entrenamiento.<br>
+        Rendimiento.<br>
+        Evolución.
+      </h1>
+
+      <p class="hero-intro">
+        Entrena con un programa diseñado para ti.
+        Mejora tu técnica, desarrolla tu resistencia
+        y trabaja hacia tus objetivos con planificación
+        y acompañamiento directo.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#programas">
+          EXPLORAR PROGRAMAS
+        </a>
+
+        <button class="btn btn-outline" data-modal="survey" type="button">
+          ENCUENTRA TU PLAN
+        </button>
+      </div>
+
     </div>
-
   </div>
 </section>
 
-<!-- MÉTODO -->
-<section class="section method" id="metodo">
+<!-- =====================================================
+     BENEFICIOS
+===================================================== -->
+
+<section class="wrap benefits-bar" aria-label="Características SWIM">
+
+  <div class="benefit-item">
+    <strong>PLANIFICACIÓN</strong>
+    <span>Sesiones organizadas según tus objetivos.</span>
+  </div>
+
+  <div class="benefit-item">
+    <strong>PERSONALIZACIÓN</strong>
+    <span>Un programa adaptado a tu nivel.</span>
+  </div>
+
+  <div class="benefit-item">
+    <strong>ANÁLISIS</strong>
+    <span>Observación y orientación técnica.</span>
+  </div>
+
+  <div class="benefit-item">
+    <strong>SEGUIMIENTO</strong>
+    <span>Revisión y ajustes de tu proceso.</span>
+  </div>
+
+</section>
+
+<!-- =====================================================
+     PROGRAMAS
+===================================================== -->
+
+<section class="section plans" id="programas">
+
   <div class="wrap">
+
     <div class="section-head">
-      <span class="eyebrow">EL MÉTODO SWIM</span>
-      <h2>Menos improvisación.<br/>Más dirección.</h2>
+      <span class="eyebrow">SWIM · PROGRAMAS</span>
+
+      <h2>Encuentra tu siguiente nivel.</h2>
+
       <p>
-        No se trata de acumular sesiones. Construyo un plan a partir de tu nivel, tus objetivos y el tiempo que tienes para entrenar. Cada sesión tiene una intención: mejorar tu técnica, desarrollar resistencia o trabajar tus ritmos. Te explico qué trabajas, por qué lo hacemos y cómo avanzamos de forma progresiva.
+        Tres formas de trabajar tu rendimiento.
+        Explora cada programa, conoce lo que incluye
+        y encuentra el que responde a tus objetivos.
       </p>
     </div>
 
-    <div class="method-grid swim-method-grid">
-
-      <div class="swim-flip method-flip">
-        <div class="swim-flip-inner">
-          <div class="swim-face swim-front">
-            <span class="num">01 · CONOZCO</span>
-            <h3>Tu punto de partida.</h3>
-            <p>Escucho tus objetivos y reviso tu experiencia, disponibilidad y entrenamiento actual.</p>
-            <button aria-label="Ver más sobre Tu punto de partida." class="swim-flip-btn" data-flip="" type="button">DESCUBRIR <span aria-hidden="true"></span></button>
-          </div>
-          <div class="swim-face swim-back" inert="">
-            <span class="num">MÉTODO SWIM</span>
-            <h3>Evaluación inicial</h3>
-            <p>Identifico tu nivel, objetivos, tiempo disponible y necesidades para establecer prioridades realistas.</p>
-            <button class="swim-flip-btn" data-flip="" type="button">VOLVER <span aria-hidden="true"></span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="swim-flip method-flip">
-        <div class="swim-flip-inner">
-          <div class="swim-face swim-front">
-            <span class="num">02 · DISEÑO</span>
-            <h3>Tu programa.</h3>
-            <p>Preparo sesiones según tu nivel y meta deportiva.</p>
-            <button aria-label="Ver más sobre Tu programa." class="swim-flip-btn" data-flip="" type="button">DESCUBRIR <span aria-hidden="true"></span></button>
-          </div>
-          <div class="swim-face swim-back" inert="">
-            <span class="num">MÉTODO SWIM</span>
-            <h3>Sesiones con intención</h3>
-            <p>Organizo técnica, distancias, ritmos, descansos y progresión para que cada entrenamiento tenga una finalidad.</p>
-            <button class="swim-flip-btn" data-flip="" type="button">VOLVER <span aria-hidden="true"></span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="swim-flip method-flip">
-        <div class="swim-flip-inner">
-          <div class="swim-face swim-front">
-            <span class="num">03 · AJUSTO</span>
-            <h3>Tu proceso.</h3>
-            <p>Reviso tus avances y adapto las cargas a tu respuesta al entrenamiento.</p>
-            <button aria-label="Ver más sobre Tu proceso." class="swim-flip-btn" data-flip="" type="button">DESCUBRIR <span aria-hidden="true"></span></button>
-          </div>
-          <div class="swim-face swim-back" inert="">
-            <span class="num">MÉTODO SWIM</span>
-            <h3>Seguimiento continuo</h3>
-            <p>Tus sensaciones, resultados y constancia orientan los ajustes de volumen, intensidad y planificación.</p>
-            <button class="swim-flip-btn" data-flip="" type="button">VOLVER <span aria-hidden="true"></span></button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- TARJETAS -->
-<section class="section" id="explora">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">SWIM</span>
-      <h2>Entrena con dirección.</h2>
-      <p>Descubre cómo se organizan tus sesiones y cómo se da seguimiento a tu entrenamiento.</p>
-    </div>
-
-    <div class="cards swim-explore-grid">
-
-      <article class="swim-direction-card card-direction">
-        <span class="number">01</span>
-        <div>
-          <span class="eyebrow">ENTRENAMIENTO PERSONALIZADO</span>
-          <h3>ENTRENA CON DIRECCIÓN</h3>
-          <p>Organizo tus sesiones para que cada entrenamiento tenga una finalidad. Conoce la planificación, la estructura y el seguimiento.</p>
-        </div>
-        <button class="swim-flip-btn" type="button" data-modal="direction">VER DETALLES</button>
-      </article>
-
-      <article class="swim-direction-card swim-process-card">
-        <span class="number">02</span>
-        <div>
-          <span class="eyebrow">MI PROCESO</span>
-          <h3>DEL VIDEO A UNA CORRECCIÓN ÚTIL</h3>
-          <p>Observo tu técnica, identifico prioridades, propongo ajustes y reviso tu evolución.</p>
-        </div>
-        <button class="swim-flip-btn" type="button" data-modal="analysisProcess">VER MI PROCESO</button>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PLANES -->
-<section class="section plans" id="programas">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">SWIM · PROGRAMAS</span>
-      <h2>Elige cómo quieres entrenar.</h2>
-      <p>Trabajo principalmente con acompañamiento virtual, planificación y seguimiento directo.</p>
-    </div>
-
     <div class="plan-grid" id="planGrid"></div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     ESPECIALIDADES
+===================================================== -->
+
+<section class="section specialties" id="especialidades">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="eyebrow">ÁREAS DE ENTRENAMIENTO</span>
+
+      <h2>El trabajo comienza con un objetivo.</h2>
+
+      <p>
+        Cada disciplina requiere una preparación diferente.
+        Organizamos el entrenamiento de acuerdo con las
+        capacidades que necesitas desarrollar.
+      </p>
+    </div>
+
+    <div class="specialty-grid">
+
+      <article class="specialty-card">
+        <img
+          src="img/WhatsApp Image 4.jpeg"
+          alt="Entrenamiento de natación"
+          loading="lazy"
+        >
+
+        <div class="specialty-info">
+          <span>01 · NATACIÓN</span>
+          <h3>Técnica y resistencia.</h3>
+          <p>
+            Mejora tu eficiencia, desarrolla capacidad aeróbica
+            y construye una base sólida dentro del agua.
+          </p>
+        </div>
+      </article>
+
+      <article class="specialty-card">
+        <img
+          src="img/AGUAS ABIERTAS.jpg"
+          alt="Natación en aguas abiertas"
+          loading="lazy"
+        >
+
+        <div class="specialty-info">
+          <span>02 · AGUAS ABIERTAS</span>
+          <h3>Distancia y rendimiento.</h3>
+          <p>
+            Trabaja orientación, resistencia, control de ritmo
+            y preparación para tus objetivos deportivos.
+          </p>
+        </div>
+      </article>
+
+      <article class="specialty-card">
+        <img
+          src="img/WhatsApp Image 3.jpeg"
+          alt="Entrenamiento de fuerza"
+          loading="lazy"
+        >
+
+        <div class="specialty-info">
+          <span>03 · FUERZA</span>
+          <h3>Desarrollo físico.</h3>
+          <p>
+            Complementa tu entrenamiento con fuerza general,
+            estabilidad y desarrollo de capacidades físicas.
+          </p>
+        </div>
+      </article>
+
+      <article class="specialty-card">
+        <img
+          src="img/ANALIZAR 4.jpeg"
+          alt="Preparación técnica deportiva"
+          loading="lazy"
+        >
+
+        <div class="specialty-info">
+          <span>04 · PREPARACIÓN</span>
+          <h3>Objetivos deportivos.</h3>
+          <p>
+            Organiza tu preparación con metas, progresión
+            y seguimiento de tu evolución.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     ANÁLISIS TÉCNICO
+===================================================== -->
+
+<section class="section" id="analisis">
+
+  <div class="wrap analysis-grid">
+
+    <div class="analysis-gallery">
+
+      <img
+        src="img/ANALIZAR.jpeg"
+        alt="Análisis de técnica de natación"
+        loading="lazy"
+      >
+
+      <img
+        src="img/ANALIZAR 4.jpeg"
+        alt="Observación técnica"
+        loading="lazy"
+      >
+
+    </div>
+
+    <div class="analysis-copy">
+
+      <span class="eyebrow">SWIM · ANÁLISIS TÉCNICO</span>
+
+      <h2>Primero observo. Después ajusto.</h2>
+
+      <p>
+        Una mejora técnica comienza por identificar
+        qué está sucediendo. Reviso tu ejecución,
+        selecciono prioridades y te explico cómo
+        trabajar cada corrección.
+      </p>
+
+      <ol class="analysis-steps">
+
+        <li>
+          <strong>01 · OBSERVO</strong>
+          <span>
+            Reviso brazada, alineación, respiración
+            y coordinación.
+          </span>
+        </li>
+
+        <li>
+          <strong>02 · IDENTIFICO</strong>
+          <span>
+            Selecciono los aspectos técnicos
+            que requieren mayor atención.
+          </span>
+        </li>
+
+        <li>
+          <strong>03 · APLICO</strong>
+          <span>
+            Propongo ejercicios y referencias
+            para trabajar en tus sesiones.
+          </span>
+        </li>
+
+        <li>
+          <strong>04 · REEVALÚO</strong>
+          <span>
+            Reviso tu evolución y ajusto las
+            prioridades cuando corresponde.
+          </span>
+        </li>
+
+      </ol>
+
+      <button class="btn" data-modal="analysisProcess" type="button">
+        CONOCER EL PROCESO
+      </button>
+
+      <p>
+        La cantidad de análisis y revisiones depende
+        del programa contratado.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     MÉTODO
+===================================================== -->
+
+<section class="section method" id="metodo">
+
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="eyebrow">EL MÉTODO SWIM</span>
+
+      <h2>Menos improvisación.<br>Más dirección.</h2>
+
+      <p>
+        No se trata de acumular sesiones. Se trata de
+        saber qué trabajas, por qué lo haces y cómo
+        contribuye cada entrenamiento a tu objetivo.
+      </p>
+    </div>
+
+    <div class="method-grid">
+
+      <article class="method-card">
+        <span class="num">01 · CONOZCO</span>
+        <h3>Tu punto de partida.</h3>
+        <p>
+          Reviso tu experiencia, objetivos, disponibilidad
+          y entrenamiento actual para establecer prioridades.
+        </p>
+      </article>
+
+      <article class="method-card">
+        <span class="num">02 · DISEÑO</span>
+        <h3>Tu programa.</h3>
+        <p>
+          Organizo técnica, distancias, ritmos, descansos
+          y progresión según tu nivel y necesidades.
+        </p>
+      </article>
+
+      <article class="method-card">
+        <span class="num">03 · AJUSTO</span>
+        <h3>Tu evolución.</h3>
+        <p>
+          Reviso tus sensaciones, resultados y constancia
+          para adaptar el entrenamiento.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     COACH
+===================================================== -->
+
+<section class="section coach-section" id="coach">
+
+  <div class="wrap coach-grid">
+
+    <img
+      class="coach-photo"
+      src="img/perfil1.jpeg"
+      alt="Coach Alan Aguilar"
+      loading="lazy"
+    >
+
+    <div class="coach-copy">
+
+      <span class="eyebrow">SWIM · COACH</span>
+
+      <h2>Detrás de cada plan, hay una dirección.</h2>
+
+      <p>
+        Soy Alan Aguilar. Diseño tus entrenamientos,
+        organizo tu preparación y reviso tus avances
+        para ayudarte a construir un proceso deportivo
+        con objetivos claros.
+      </p>
+
+      <p>
+        Mi trabajo se enfoca en la planificación,
+        la técnica y el desarrollo progresivo de
+        tus capacidades físicas.
+      </p>
+
+      <div class="coach-facts">
+
+        <div>
+          <strong>PLANIFICACIÓN</strong>
+          <span>Entrenamiento adaptado a tu nivel y disponibilidad.</span>
+        </div>
+
+        <div>
+          <strong>SEGUIMIENTO</strong>
+          <span>Revisión de avances y ajustes.</span>
+        </div>
+
+        <div>
+          <strong>ANÁLISIS</strong>
+          <span>Orientación técnica mediante video.</span>
+        </div>
+
+        <div>
+          <strong>MODALIDAD</strong>
+          <span>Acompañamiento virtual y presencial sujeto a disponibilidad.</span>
+        </div>
+
+      </div>
+
+      <button class="btn" data-modal="coach" type="button">
+        CONOCER A ALAN
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     CTA FINAL
+===================================================== -->
+
+<section class="final-cta">
+
+  <div class="wrap final-cta-inner">
+
+    <div>
+      <span class="eyebrow">TU SIGUIENTE PASO</span>
+
+      <h2>Es momento de entrenar con dirección.</h2>
+
+      <p>
+        Cuéntame qué quieres mejorar. Encuentra
+        un programa y comienza a trabajar en tus objetivos.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#programas" class="btn">
+        EXPLORAR PROGRAMAS
+      </a>
+
+      <button class="btn btn-outline" data-modal="survey" type="button">
+        ENCUENTRA TU PLAN
+      </button>
+    </div>
+
   </div>
 </section>
 
 </main>
 
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
 <footer class="footer">
+
   <div class="wrap">
+
     <div class="footer-grid">
 
       <div class="footer-brand">
-        <a class="logo" href="#inicio" aria-label="SWIM inicio">
-          <img src="img/Emoji nadador.png" alt="SWIM"/>
+        <a href="#inicio" class="logo">
+          <img src="img/Emoji nadador.png" alt="SWIM">
         </a>
-        <p>SWIM<br/>Entrenamiento. Rendimiento. Evolución.</p>
+
+        <p>
+          SWIM<br>
+          Entrenamiento. Rendimiento. Evolución.
+        </p>
       </div>
 
       <div>
         <h3>EXPLORAR</h3>
-        <a href="#metodo">Método SWIM</a>
         <a href="#programas">Programas</a>
-        <a href="#explora" data-modal="analysisProcess">Análisis técnico</a>
-        <a data-modal="coach">Coach</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#analisis">Análisis técnico</a>
+        <a href="#metodo">Método SWIM</a>
+        <a href="#coach">Coach</a>
         <button data-modal="survey">Encuentra tu plan</button>
-        <button data-open-dudas="">Centro de dudas</button>
-        <button data-modal="faq">Preguntas frecuentes</button>
       </div>
 
       <div>
         <h3>CONTACTO</h3>
-        <a href="https://calendly.com/alancoach8/nueva-reunion" rel="noopener noreferrer" target="_blank">Calendly</a>
         <a href="mailto:hola@nova.training">Correo electrónico</a>
+        <button data-open-dudas>Centro de dudas</button>
+        <button data-modal="faq">Preguntas frecuentes</button>
       </div>
 
       <div>
@@ -1918,818 +1821,1472 @@ html{
       <span>© 2026 SWIM</span>
       <span>Entrena con dirección.</span>
     </div>
+
   </div>
 </footer>
 
-<!-- VENTANA GLOBAL -->
-<div aria-hidden="true" class="modal" id="modal">
-  <div class="modal-backdrop" data-close=""></div>
-  <div aria-labelledby="modalTitle" aria-modal="true" class="modal-dialog" role="dialog">
-    <button aria-label="Cerrar ventana" class="modal-close" data-close="">×</button>
+<!-- =====================================================
+     MODAL GLOBAL
+===================================================== -->
+
+<div class="modal" id="modal" aria-hidden="true">
+
+  <div class="modal-backdrop" data-close></div>
+
+  <div
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    tabindex="-1"
+  >
+
+    <button
+      class="modal-close"
+      aria-label="Cerrar ventana"
+      data-close
+      type="button"
+    >×</button>
+
     <div id="modalContent"></div>
+
   </div>
+
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
 
-  const PHONE="525612584271";
-  const modal=document.getElementById("modal");
-  const content=document.getElementById("modalContent");
-  const menu=document.getElementById("nav");
-  const menuToggle=document.getElementById("menuToggle");
+"use strict";
 
-  let previousFocus=null;
-  let surveyAnswers={};
-  let surveyStep=0;
+/* =====================================================
+   CONFIGURACIÓN
+===================================================== */
 
-  function whatsapp(message){
-    return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message);
+const PHONE="525612584271";
+
+const PRECIOS={
+  BASE:999,
+  RENDIMIENTO:1499,
+  FUERZA:499
+};
+
+const modal=document.getElementById("modal");
+const content=document.getElementById("modalContent");
+const menu=document.getElementById("nav");
+const menuToggle=document.getElementById("menuToggle");
+const dialog=modal.querySelector(".modal-dialog");
+
+let previousFocus=null;
+let surveyAnswers={};
+let surveyStep=0;
+
+const money=n=>"$"+Number(n).toLocaleString("es-MX");
+
+const whatsapp=message=>
+  "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message);
+
+function openWhatsApp(message){
+  window.open(whatsapp(message),"_blank","noopener,noreferrer");
+}
+
+/* =====================================================
+   MENÚ
+===================================================== */
+
+function closeMenu(){
+  menu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+}
+
+menuToggle.addEventListener("click",()=>{
+  const open=menu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(open));
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",closeMenu);
+});
+
+/* =====================================================
+   MODALES
+===================================================== */
+
+function openModal(html){
+
+  if(!modal.classList.contains("open")){
+    previousFocus=document.activeElement;
   }
 
-  function closeMenu(){
-    menu.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded","false");
+  closeMenu();
+
+  content.innerHTML=html;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+
+  document.body.classList.add("lock");
+
+  dialog.scrollTop=0;
+
+  modal.querySelector(".modal-close").focus();
+
+}
+
+function closeModal(){
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+
+  document.body.classList.remove("lock");
+
+  content.innerHTML="";
+
+  if(previousFocus && previousFocus.isConnected){
+    previousFocus.focus();
   }
 
-  menuToggle.addEventListener("click",()=>{
-    const open=menu.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded",String(open));
-  });
+}
 
-  menu.querySelectorAll("a,button").forEach(a=>a.addEventListener("click",closeMenu));
+modal.addEventListener("click",e=>{
+  if(e.target.closest("[data-close]")){
+    closeModal();
+  }
+});
 
-  function openModal(html){
-    if(!modal.classList.contains("open")) previousFocus=document.activeElement;
+document.addEventListener("keydown",e=>{
 
-    closeMenu();
-    content.innerHTML=html;
+  if(e.key==="Escape" && modal.classList.contains("open")){
+    closeModal();
+  }
 
-    content.querySelectorAll("video").forEach(video=>{
-      video.controls=false;
-      video.muted=true;
-      video.defaultMuted=true;
-      video.loop=true;
-      video.playsInline=true;
-      video.setAttribute("aria-hidden","true");
-      video.setAttribute("tabindex","-1");
+  if(e.key==="Tab" && modal.classList.contains("open")){
 
-      const playback=video.play();
-      if(playback && typeof playback.catch==="function")playback.catch(()=>{});
+    const items=[
+      ...modal.querySelectorAll(
+        'button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled])'
+      )
+    ].filter(el=>el.getClientRects().length);
+
+    if(!items.length)return;
+
+    const first=items[0];
+    const last=items[items.length-1];
+
+    if(e.shiftKey && document.activeElement===first){
+      e.preventDefault();
+      last.focus();
+    }else if(!e.shiftKey && document.activeElement===last){
+      e.preventDefault();
+      first.focus();
+    }
+
+  }
+
+});
+
+/* =====================================================
+   PROGRAMAS
+===================================================== */
+
+const plans=[
+
+{
+  id:"base",
+  number:"01",
+  category:"NATACIÓN",
+  title:"BASE",
+  price:PRECIOS.BASE,
+  image:"img/WhatsApp Image 4.jpeg",
+  imageAlt:"Entrenamiento técnico de natación",
+  description:"Desarrolla tu técnica, resistencia y confianza dentro del agua.",
+  details:[
+    "Evaluación inicial.",
+    "Plan de entrenamiento personalizado.",
+    "Sesiones de natación organizadas.",
+    "Trabajo técnico y eficiencia de brazada.",
+    "Desarrollo de resistencia aeróbica.",
+    "Control de ritmos y esfuerzo.",
+    "Progresión adaptada a tu nivel.",
+    "Revisión mensual de progreso.",
+    "Un check-in mensual.",
+    "Ajustes de programación.",
+    "Comunicación para dudas relacionadas con el plan."
+  ],
+  benefits:[
+    "Plan personalizado.",
+    "Trabajo técnico.",
+    "Desarrollo de resistencia."
+  ]
+},
+
+{
+  id:"rendimiento",
+  number:"02",
+  category:"NATACIÓN · AGUAS ABIERTAS",
+  title:"RENDIMIENTO",
+  price:PRECIOS.RENDIMIENTO,
+  image:"img/AGUAS ABIERTAS.jpg",
+  imageAlt:"Natación de rendimiento",
+  recommended:true,
+  description:"Trabaja distancia, velocidad y preparación para tus objetivos deportivos.",
+  details:[
+    "Evaluación inicial.",
+    "Análisis técnico.",
+    "Plan de entrenamiento personalizado.",
+    "Sesiones enfocadas en velocidad.",
+    "Desarrollo de resistencia.",
+    "Preparación progresiva para distancias.",
+    "Orientación hacia competencias.",
+    "Revisión semanal de avances.",
+    "Check-in semanal.",
+    "Ajustes de entrenamiento.",
+    "Dos revisiones técnicas en video al mes.",
+    "Comunicación directa con el entrenador.",
+    "Revisión de objetivos y marcas."
+  ],
+  benefits:[
+    "Planificación progresiva.",
+    "Análisis técnico en video.",
+    "Seguimiento semanal."
+  ]
+},
+
+{
+  id:"fuerza",
+  number:"03",
+  category:"FUERA DEL AGUA",
+  title:"FUERZA",
+  price:PRECIOS.FUERZA,
+  image:"img/WhatsApp Image 3.jpeg",
+  imageAlt:"Entrenamiento de fuerza complementaria",
+  description:"Desarrolla fuerza general y complementa tu preparación deportiva.",
+  details:[
+    "Evaluación inicial.",
+    "Plan de fuerza personalizado.",
+    "Diseño de sesiones.",
+    "Ejercicios adaptados a tu nivel.",
+    "Desarrollo de fuerza general.",
+    "Progresión de cargas.",
+    "Orientación sobre esfuerzo y técnica.",
+    "Integración con tu actividad deportiva.",
+    "Una revisión mensual.",
+    "Un check-in mensual.",
+    "Ajustes de ejercicios y cargas.",
+    "Comunicación para dudas relacionadas con el programa."
+  ],
+  benefits:[
+    "Rutinas personalizadas.",
+    "Desarrollo de fuerza.",
+    "Progresión de cargas."
+  ]
+}
+
+];
+
+function renderPlans(){
+
+  const grid=document.getElementById("planGrid");
+
+  grid.innerHTML=plans.map(p=>`
+
+    <article class="plan-card ${p.recommended?"recommended":""}">
+
+      <div class="plan-photo">
+
+        <img
+          src="${p.image}"
+          alt="${p.imageAlt}"
+          loading="lazy"
+        >
+
+        <span class="plan-number">${p.number} · ${p.category}</span>
+
+        ${p.recommended
+          ?'<span class="plan-label">RECOMENDADO</span>'
+          :''}
+
+      </div>
+
+      <div class="plan-body">
+
+        <span class="plan-category">${p.category}</span>
+
+        <h3>${p.title}</h3>
+
+        <p class="plan-description">${p.description}</p>
+
+        <div class="plan-price">
+          ${money(p.price)}
+          <small>MXN / MES</small>
+        </div>
+
+        <ul class="plan-benefits">
+
+          ${p.benefits.map(b=>`
+            <li>${b}</li>
+          `).join("")}
+
+        </ul>
+
+        <div class="plan-actions">
+
+          <button
+            class="btn"
+            data-plan="${p.id}"
+            type="button"
+          >
+            VER PROGRAMA
+          </button>
+
+          <button
+            class="plan-details-button"
+            data-plan="${p.id}"
+            type="button"
+          >
+            CONOCER QUÉ INCLUYE →
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+renderPlans();
+
+/* =====================================================
+   DETALLE DE PLAN
+===================================================== */
+
+function planDetail(id){
+
+  const p=plans.find(item=>item.id===id);
+
+  if(!p)return;
+
+  let message=
+    `Hola Coach Alan, quiero contratar el programa ${p.title} de ${money(p.price)} MXN mensuales.`;
+
+  if(Object.keys(surveyAnswers).length){
+
+    message+="\n\nMis respuestas:";
+
+    Object.entries(surveyAnswers).forEach(([key,value])=>{
+      message+=`\n${key}: ${value}`;
     });
 
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden","false");
-    document.body.classList.add("lock");
-    modal.querySelector(".modal-dialog").scrollTop=0;
-    modal.querySelector(".modal-close").focus();
   }
 
-  function closeModal(){
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden","true");
-    document.body.classList.remove("lock");
-    content.innerHTML="";
+  openModal(`
 
-    if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
-  }
+    <span class="eyebrow">SWIM · ${p.category}</span>
 
-  modal.addEventListener("click",e=>{
-    if(e.target.closest("[data-close]"))closeModal();
-  });
+    <h2 id="modalTitle">${p.title}</h2>
 
-  document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();
+    <p class="lead">${p.description}</p>
 
-    if(e.key==="Tab"&&modal.classList.contains("open")){
-      const items=[...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled])')]
-        .filter(el=>el.getClientRects().length);
+    <div class="modal-section">
 
-      if(!items.length)return;
-
-      const first=items[0],last=items[items.length-1];
-
-      if(e.shiftKey&&document.activeElement===first){
-        e.preventDefault();
-        last.focus();
-      }else if(!e.shiftKey&&document.activeElement===last){
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-
-  // PRECIOS EDITABLES
-
-  const PRECIOS = {
-    BASE: 999,
-    RENDIMIENTO: 1499,
-    FUERZA: 499
-  };
-
-    const plans=[
-    {
-      id:"base",
-      number:"01",
-      category:"NATACIÓN",
-      title:"BASE",
-      price:PRECIOS.BASE,
-      image:"img/WhatsApp Image 4.jpeg",
-      imageAlt:"Trabajo técnico de natación",
-      description:"Te ayudo a mejorar tu técnica y resistencia desde tu nivel actual.",
-      details:[
-        "Diseño tu plan según tu nivel, objetivo y disponibilidad.",
-        "Organizo las sesiones de tu semana.",
-        "Trabajo contigo la técnica y eficiencia de brazada.",
-        "Desarrollo progresivamente tu resistencia aeróbica.",
-        "Integro ritmos y control del esfuerzo.",
-        "Adapto la progresión a tu punto de partida.",
-        "Reviso tu proceso y te oriento para avanzar."
-      ],
-      priceDetails:[
-        "Evaluación inicial.",
-        "Plan de entrenamiento personalizado.",
-        "Sesiones de natación.",
-        "Trabajo técnico.",
-        "Una revisión mensual de progreso.",
-        "Un check-in mensual.",
-        "Correcciones de programación según evolución.",
-        "Comunicación para dudas relacionadas con el plan."
-      ]
-    },
-    {
-      id:"rendimiento",
-      number:"02",
-      category:"NATACIÓN · AGUAS ABIERTAS",
-      title:"RENDIMIENTO",
-      price:PRECIOS.RENDIMIENTO,
-      image:"img/AGUAS ABIERTAS.jpg",
-      imageAlt:"Entrenamiento de natación y rendimiento",
-      description:"Te preparo para mejorar distancia, ritmo y objetivos deportivos.",
-      details:[
-        "Diseño un programa orientado a tu meta deportiva.",
-        "Organizo tus sesiones de manera progresiva.",
-        "Trabajo la eficiencia técnica de cada brazada.",
-        "Desarrollo velocidad, resistencia y control del ritmo.",
-        "Te preparo para aumentar distancias.",
-        "Oriento tu preparación hacia objetivos o competencias.",
-        "Adapto las cargas de acuerdo con tu evolución.",
-        "Reviso tus avances y realizo ajustes."
-      ],
-      priceDetails:[
-        "Evaluación inicial.",
-        "Análisis técnico.",
-        "Plan de entrenamiento personalizado.",
-        "Sesiones enfocadas en velocidad.",
-        "Desarrollo de resistencia.",
-        "Revisión semanal de avances.",
-        "Check-in semanal.",
-        "Ajustes de entrenamiento.",
-        "Dos revisiones técnicas en video al mes.",
-        "Comunicación directa con el entrenador.",
-        "Revisión de objetivos y marcas."
-      ]
-    },
-    {
-      id:"fuerza",
-      number:"03",
-      category:"FUERA DEL AGUA",
-      title:"FUERZA",
-      price:PRECIOS.FUERZA,
-      image:"img/WhatsApp Image 3.jpeg",
-      imageAlt:"Entrenamiento físico complementario",
-      description:"Te ayudo a desarrollar fuerza general y complementar tu entrenamiento.",
-      details:[
-        "Diseño ejercicios de fuerza funcional para tu nivel.",
-        "Organizo tus sesiones y ejercicios.",
-        "Trabajo fuerza general y capacidad física.",
-        "Incremento gradualmente la exigencia.",
-        "Te oriento para controlar esfuerzo y cargas.",
-        "Integro el trabajo como complemento deportivo.",
-        "Reviso tu evolución y ajusto el programa."
-      ],
-      priceDetails:[
-        "Evaluación inicial.",
-        "Plan de fuerza personalizado.",
-        "Diseño de sesiones.",
-        "Una revisión mensual.",
-        "Un check-in mensual.",
-        "Ajustes de ejercicios y cargas.",
-        "Comunicación para dudas relacionadas con el programa."
-      ]
-    }
-  ];
-
-  const money=n=>"$"+n.toLocaleString("es-MX");
-
-  /* ============================================
-     PLANES · TARJETAS 360°
-     FRENTE: INFORMACIÓN Y BENEFICIOS
-     REVERSO: IMAGEN, BENEFICIOS, PRECIO Y CONTRATACIÓN
-  ============================================ */
-
-  document.getElementById("planGrid").innerHTML=plans.map(p=>{
-
-    const message=`Hola SWIM, quiero conocer el plan ${p.title} de ${money(p.price)} MXN al mes.`;
-
-    return `
-      <article class="swim-flip plan-flip">
-        <div class="swim-flip-inner">
-
-          <div class="swim-face swim-front ${p.id==="rendimiento" ? "is-recommended" : ""}">
-
-            <span class="plan-top">${p.number} · ${p.category}</span>
-
-            <h3>${p.title}</h3>
-
-            <p>${p.description}</p>
-
-            <ul class="plan-benefits">
-              ${p.details.map(d=>`<li>${d}</li>`).join("")}
-            </ul>
-
-            <button
-              class="swim-flip-btn"
-              data-flip=""
-              type="button"
-              aria-label="Ver precio del programa ${p.title}"
-            >
-              VER PRECIO
-            </button>
-
-          </div>
-
-          <div class="swim-face swim-back" inert="">
-
-            <div class="plan-back-photo">
-              <img
-                src="${p.image}"
-                alt="${p.imageAlt}"
-                loading="lazy"
-              >
-            </div>
-
-            <ul class="plan-back-benefits">
-              ${p.priceDetails.map(d=>`<li>${d}</li>`).join("")}
-            </ul>
-
-            <div class="plan-back-price">
-              ${money(p.price)}
-              <small>MXN / MES</small>
-            </div>
-
-            <div class="plan-back-actions">
-
-              <a
-                href="${whatsapp(message)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                QUIERO ESTE PLAN
-              </a>
-
-              <button type="button" data-flip="">
-                VOLVER
-              </button>
-
-            </div>
-
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-  function coachHTML(){
-    return `
-      <span class="eyebrow">SWIM · COACH</span>
-      <h2 id="modalTitle">Conoce a tu coach.</h2>
-
-      <div class="swim-coach-modal-head">
-        <img src="img/perfil1.jpeg" alt="Coach Alan Aguilar" loading="lazy">
-        <div>
-          <h3>Alan Aguilar</h3>
-          <p>Soy quien diseña tus entrenamientos, revisa tus avances y te acompaña directamente durante el proceso.</p>
-        </div>
-      </div>
-
-      <div class="modal-section">
-        <h3>¿Qué hago como coach?</h3>
-
-        <ul class="swim-coach-services">
-          <li><strong>Evaluación inicial.</strong> Conozco tus objetivos, experiencia, nivel y disponibilidad.</li>
-          <li><strong>Planificación personalizada.</strong> Organizo sesiones con estructura, técnica, ritmos y progresión.</li>
-          <li><strong>Análisis técnico de video.</strong> Observo tu ejecución y señalo correcciones prioritarias cuando está incluido en tu programa.</li>
-          <li><strong>Retroalimentación y ajustes.</strong> Reviso sensaciones, resultados y constancia para adaptar las cargas según el seguimiento acordado.</li>
-          <li><strong>Videollamadas de seguimiento.</strong> Conversamos sobre tu proceso cuando el programa contratado las incluye.</li>
-          <li><strong>Técnica antes que volumen.</strong> Busco mejorar control y eficiencia antes de aumentar la carga.</li>
-          <li><strong>Fuerza complementaria.</strong> La incorporo cuando responde a tus necesidades y objetivos.</li>
-        </ul>
-
-        <p>El acompañamiento es principalmente virtual. Tú entrenas en una alberca a la que tengas acceso; no cuento con alberca propia. El acompañamiento presencial depende de la ubicación, instalaciones y disponibilidad.</p>
-        <p>La frecuencia de revisiones, análisis y videollamadas se define en cada programa.</p>
-      </div>
-
-      <div class="modal-actions">
-        <a class="btn btn-yellow" href="https://calendly.com/alancoach8/nueva-reunion" target="_blank" rel="noopener noreferrer">HABLAR CON ALAN</a>
-      </div>
-    `;
-  }
-
-  function methodHTML(){
-    return `
-      <span class="eyebrow">EL MÉTODO SWIM</span>
-      <h2 id="modalTitle">Menos improvisación. Más dirección.</h2>
-
-      <p class="lead">Mi forma de trabajar se basa en conocer tu situación, preparar tus sesiones y revisar los resultados. El plan se adapta a ti: a tu experiencia, al tiempo que puedes dedicar y al objetivo que quieres alcanzar. La intención es que entrenes con claridad y entiendas cómo contribuye cada sesión a tu progreso.</p>
-
-      <div class="modal-section">
-        <h3>01 · Conozco</h3>
-        <p>Reviso tu punto de partida y escucho lo que quieres conseguir. Tomo en cuenta tu experiencia, tus hábitos de entrenamiento y tu disponibilidad semanal para definir prioridades y una meta realista.</p>
-
-        <h3>02 · Diseño</h3>
-        <p>Organizo el entrenamiento de acuerdo con tu nivel y disponibilidad. Cada sesión incluye una finalidad, bloques de trabajo y una indicación de esfuerzo. Combino técnica, resistencia y ritmos según lo que necesitas desarrollar, con distancias y descansos que den estructura al trabajo.</p>
-
-        <h3>03 · Ajusto</h3>
-        <p>Analizo tu respuesta y adapto las sesiones cuando sea necesario. Reviso tus comentarios, sensaciones y resultados para ajustar el volumen y la intensidad. Si cambian tus horarios o tus necesidades, también ajusto la planificación para que puedas sostener el proceso.</p>
-      </div>
-
-      <div class="modal-image-grid">
-        <img src="img/ANALIZAR 4.jpeg" alt="Imagen de SWIM" loading="lazy">
-        <img src="img/ANALIZAR.jpeg" alt="Imagen de SWIM" loading="lazy">
-      </div>
-
-      <button class="btn" data-modal="plans">VER PROGRAMAS</button>
-    `;
-  }
-
-  function directionHTML(){
-    return `
-      <span class="eyebrow">SWIM · ENTRENAMIENTO</span>
-      <h2 id="modalTitle">Entrena con dirección.</h2>
-
-      <p class="lead">Quiero que sepas qué hacer en cada sesión y cómo contribuye a tu objetivo.</p>
-
-      <div class="modal-section">
-        <h3>Lo que preparo para ti</h3>
-        <ul class="detail-list">
-          <li><span>01</span>Sesiones adaptadas a tu disponibilidad.</li>
-          <li><span>02</span>Trabajo técnico y desarrollo de capacidades físicas.</li>
-          <li><span>03</span>Control de la intensidad y progresión de las cargas.</li>
-          <li><span>04</span>Seguimiento para revisar tus avances.</li>
-        </ul>
-      </div>
-
-      <div class="modal-image-grid">
-        <video src="img/Entrenamiento0.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
-        <video src="img/Entrenamiento2.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
-      </div>
-
-      <button class="btn" data-modal="survey">ENCUENTRA TU PLAN</button>
-    `;
-  }
-
-  function plansHTML(){
-    return `
-      <span class="eyebrow">SWIM · PROGRAMAS</span>
-      <h2 id="modalTitle">Encuentra tu punto de partida.</h2>
-      <p class="lead">Elige el programa que mejor responda a lo que quieres trabajar.</p>
-
-      <div class="modal-plan-grid">
-        ${plans.map(p=>`
-          <button class="modal-plan" data-plan="${p.id}">
-            <span>${p.category}</span>
-            <strong>${p.title}</strong>
-            <b>${money(p.price)}</b>
-            <span>MXN / mes · CONOCER</span>
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn btn-outline" data-modal="survey">NO SÉ QUÉ ELEGIR</button>
-      </div>
-    `;
-  }
-
-  function planDetail(id){
-    const p=plans.find(item=>item.id===id);
-    if(!p)return;
-
-    let msg=`Hola SWIM, quiero conocer el plan ${p.title} de ${money(p.price)} MXN al mes.`;
-
-    if(Object.keys(surveyAnswers).length){
-      msg+="\n\nMis respuestas:";
-      Object.entries(surveyAnswers).forEach(([key,value])=>{
-        msg+=`\n${key}: ${value}`;
-      });
-    }
-
-    openModal(`
-      <span class="eyebrow">SWIM · ${p.category}</span>
-      <h2 id="modalTitle">${p.title}</h2>
-      <p class="lead">${p.description}</p>
+      <h3>¿Qué incluye?</h3>
 
       <ul class="detail-list">
-        ${p.details.map((d,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${d}</li>`).join("")}
+
+        ${p.details.map((d,i)=>`
+          <li>
+            <span>${String(i+1).padStart(2,"0")}</span>
+            ${d}
+          </li>
+        `).join("")}
+
       </ul>
 
-      <div class="modal-price">
-        <span>INVERSIÓN MENSUAL</span>
-        <strong>${money(p.price)} MXN</strong>
-      </div>
+    </div>
 
-      <div class="modal-actions">
-        <a class="btn btn-yellow" href="${whatsapp(msg)}" target="_blank" rel="noopener noreferrer">QUIERO ESTE PLAN</a>
-        <button class="btn btn-outline" data-modal="plans">VER OTROS PLANES</button>
-      </div>
-    `);
-  }
+    <div class="modal-price">
 
-  const faq=[
-    ["¿Necesito experiencia para comenzar?","No. Puedo adaptar el entrenamiento a distintos niveles y objetivos."],
-    ["¿Qué disciplinas trabajas?","Natación, aguas abiertas y fuerza funcional fuera del agua."],
-    ["¿Puedo combinar natación con fuerza?","Sí. Podemos valorar cómo integrar ambas actividades según tu carga actual y tus objetivos."],
-    ["¿Qué programa debo elegir?","BASE está orientado al desarrollo de natación; RENDIMIENTO, a metas de mayor exigencia; y FUERZA, al trabajo fuera del agua. También puedes responder la encuesta."],
-    ["¿Cómo realizas el seguimiento?","Reviso tu proceso y realizo ajustes de acuerdo con el programa contratado y la información que compartas."],
-    ["¿Utilizas videollamadas?","Podemos valorar videollamadas según el programa y las condiciones acordadas."],
-    ["¿Cómo trabajas la técnica mediante videos?","Puedo revisar videos de tu ejecución para identificar aspectos técnicos y orientarte con correcciones."],
-    ["¿Puedo mantener mi entrenamiento actual?","Sí. Tomo en cuenta tus actividades para organizar mejor las cargas."],
-    ["¿Qué pasa si no puedo cumplir todas las sesiones?","Podemos ajustar la programación y priorizar el trabajo más importante."],
-    ["¿Puedo cambiar de programa?","Sí. Podemos revisar otra opción si cambian tus necesidades."],
-    ["¿Hay entrenamiento presencial?","Está sujeto a ubicación, disponibilidad, horarios e instalaciones adecuadas."]
-  ];
+      <span>INVERSIÓN MENSUAL</span>
 
-  function faqHTML(){
-    return `
-      <span class="eyebrow">SWIM · INFORMACIÓN</span>
-      <h2 id="modalTitle">Preguntas frecuentes.</h2>
-      <p class="lead">Resuelvo algunas dudas sobre mis programas y forma de trabajo.</p>
+      <strong>${money(p.price)} MXN</strong>
 
-      <div class="faq-list">
-        ${faq.map(([q,a],i)=>`
-          <article class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>${String(i+1).padStart(2,"0")} · ${q}</span>
-              <span aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer"><p>${a}</p></div>
-          </article>
-        `).join("")}
-      </div>
-    `;
-  }
+    </div>
 
-  const questions=[
-    {key:"Disciplina",title:"¿Qué quieres entrenar?",options:["Natación","Aguas abiertas","Fuerza fuera del agua","No estoy seguro"]},
-    {key:"Objetivo",title:"¿Cuál es tu principal objetivo?",options:["Mejorar técnica","Desarrollar resistencia","Prepararme para una competencia","Ganar fuerza","Comenzar a entrenar"]},
-    {key:"Nivel",title:"¿Cómo describes tu nivel?",options:["Principiante","Intermedio","Avanzado"]},
-    {key:"Experiencia",title:"¿Cuánto tiempo llevas entrenando?",options:["Estoy comenzando","Menos de un año","De uno a tres años","Más de tres años"]},
-    {key:"Disponibilidad",title:"¿Cuántos días puedes entrenar?",options:["1 a 2 días","3 a 4 días","5 a 6 días"]},
-    {key:"Distancia",title:"¿Qué distancia puedes nadar de forma continua?",options:["Aún no nado de forma continua","Hasta 200 m","De 200 a 1,000 m","Más de 1,000 m","No aplica"]}
-  ];
+    <div class="modal-actions">
 
-  const questionsForce=[
-    {id:"force_need",question:"¿Qué sientes que te falta dentro del agua?",options:["Me falta fuerza para mantener el ritmo","Me cuesta sostener la técnica cuando me canso","Me falta potencia","Me cuesta mantener una buena posición corporal","Siento que me falta condición física"]},
-    {id:"force_support",question:"¿En qué parte de tu natación quieres sentir más apoyo?",options:["Brazada","Patada","Core y posición corporal","Salidas y vueltas","En general"]},
-    {id:"force_current",question:"¿Cómo entrenas actualmente fuera del agua?",options:["No hago entrenamiento de fuerza","Hago fuerza ocasionalmente","Entreno fuerza regularmente","Hago gimnasio / CrossFit","Otro"]}
-  ];
+      <button
+        class="btn btn-yellow"
+        data-contact-plan="${p.id}"
+        type="button"
+      >
+        QUIERO ESTE PROGRAMA
+      </button>
 
-  function activeQuestions(){
-    const force=surveyAnswers.Disciplina==="Fuerza fuera del agua";
+      <button
+        class="btn btn-outline"
+        data-modal="plans"
+        type="button"
+      >
+        VER OTROS PROGRAMAS
+      </button>
 
-    return force
-      ? [questions[0],...questionsForce.map(q=>({key:q.id,title:q.question,options:q.options})),...questions.slice(1)]
-      : questions;
-  }
+    </div>
 
-  function openSurvey(){
-    surveyAnswers={};
-    surveyStep=0;
-    renderSurvey();
-  }
+  `);
 
-  function renderSurvey(){
-    const currentQuestions=activeQuestions();
+}
 
-    if(surveyStep>=currentQuestions.length){
-      renderResult();
-      return;
-    }
+function plansHTML(){
 
-    const q=activeQuestions()[surveyStep];
-    const selected=surveyAnswers[q.key];
+  return `
 
-    openModal(`
-      <span class="eyebrow">SWIM · ENCUENTRA TU PLAN</span>
-      <h2 id="modalTitle">Conozcamos tu objetivo.</h2>
-      <p class="lead">Pregunta ${surveyStep+1} de ${currentQuestions.length}</p>
+    <span class="eyebrow">SWIM · PROGRAMAS</span>
 
-      <div class="progress">
-        <span style="width:${(surveyStep+1)/currentQuestions.length*100}%"></span>
-      </div>
+    <h2 id="modalTitle">Encuentra tu punto de partida.</h2>
 
-      <div class="question-title">${q.title}</div>
+    <p class="lead">
+      Elige el programa que mejor responda a tus objetivos.
+    </p>
 
-      <div class="options">
-        ${q.options.map((opt,i)=>`
-          <button class="option ${selected===opt?"selected":""}" data-answer="${i}" aria-pressed="${selected===opt}">${opt}</button>
-        `).join("")}
-      </div>
+    <div class="modal-plan-grid">
 
-      <div class="survey-footer">
-        <button class="btn btn-outline" id="surveyBack">${surveyStep===0?"CANCELAR":"ANTERIOR"}</button>
-        <button class="btn" id="surveyNext" ${!selected?"disabled":""}>
-          ${surveyStep===currentQuestions.length-1?"VER RESULTADO":"CONTINUAR"}
+      ${plans.map(p=>`
+
+        <button class="modal-plan" data-plan="${p.id}">
+
+          <span>${p.category}</span>
+
+          <strong>${p.title}</strong>
+
+          <b>${money(p.price)}</b>
+
+          <span>MXN / MES · CONOCER</span>
+
         </button>
-      </div>
-    `);
+
+      `).join("")}
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-outline" data-modal="survey">
+        NO SÉ QUÉ ELEGIR
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   PRESENTACIÓN COACH
+===================================================== */
+
+function coachHTML(){
+
+  return `
+
+    <span class="eyebrow">SWIM · COACH</span>
+
+    <h2 id="modalTitle">Conoce a tu coach.</h2>
+
+    <div class="modal-section">
+
+      <img
+        src="img/perfil1.jpeg"
+        alt="Coach Alan Aguilar"
+        style="width:100%;max-height:350px;object-fit:cover;border-radius:12px"
+      >
+
+      <h3>Alan Aguilar</h3>
+
+      <p>
+        Soy quien diseña tus entrenamientos, revisa tus avances
+        y te acompaña directamente durante el proceso.
+      </p>
+
+      <h3>¿Cómo trabajo?</h3>
+
+      <ul class="detail-list">
+
+        <li><span>01</span>Evaluación inicial y objetivos deportivos.</li>
+
+        <li><span>02</span>Planificación personalizada.</li>
+
+        <li><span>03</span>Análisis técnico de video cuando está incluido.</li>
+
+        <li><span>04</span>Retroalimentación y ajustes.</li>
+
+        <li><span>05</span>Seguimiento de acuerdo con el programa.</li>
+
+      </ul>
+
+      <p>
+        El acompañamiento es principalmente virtual.
+        Tú entrenas en una alberca a la que tengas acceso;
+        no cuento con alberca propia. El acompañamiento
+        presencial depende de la ubicación, instalaciones
+        y disponibilidad.
+      </p>
+
+      <p>
+        La frecuencia de revisiones, análisis y videollamadas
+        se define en cada programa.
+      </p>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <a
+        class="btn btn-yellow"
+        href="mailto:hola@nova.training"
+      >
+        CONTACTAR A ALAN
+      </a>
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   MÉTODO
+===================================================== */
+
+function methodHTML(){
+
+  return `
+
+    <span class="eyebrow">EL MÉTODO SWIM</span>
+
+    <h2 id="modalTitle">Menos improvisación. Más dirección.</h2>
+
+    <p class="lead">
+      Mi forma de trabajar se basa en conocer tu situación,
+      preparar tus sesiones y revisar los resultados.
+    </p>
+
+    <div class="modal-section">
+
+      <h3>01 · Conozco</h3>
+
+      <p>
+        Reviso tu punto de partida y escucho lo que quieres
+        conseguir. Tomo en cuenta tu experiencia, tus hábitos
+        y tu disponibilidad.
+      </p>
+
+      <h3>02 · Diseño</h3>
+
+      <p>
+        Organizo el entrenamiento de acuerdo con tu nivel.
+        Cada sesión tiene una finalidad, bloques de trabajo
+        e indicaciones de esfuerzo.
+      </p>
+
+      <h3>03 · Ajusto</h3>
+
+      <p>
+        Analizo tu respuesta y adapto las sesiones cuando
+        sea necesario. Reviso tus comentarios, sensaciones
+        y resultados.
+      </p>
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   ENTRENAMIENTO PERSONALIZADO
+===================================================== */
+
+function directionHTML(){
+
+  return `
+
+    <span class="eyebrow">SWIM · ENTRENAMIENTO</span>
+
+    <h2 id="modalTitle">Entrena con dirección.</h2>
+
+    <p class="lead">
+      Quiero que sepas qué hacer en cada sesión
+      y cómo contribuye a tu objetivo.
+    </p>
+
+    <div class="modal-section">
+
+      <h3>Lo que preparo para ti</h3>
+
+      <ul class="detail-list">
+
+        <li><span>01</span>Sesiones adaptadas a tu disponibilidad.</li>
+
+        <li><span>02</span>Trabajo técnico y desarrollo físico.</li>
+
+        <li><span>03</span>Control de intensidad y progresión.</li>
+
+        <li><span>04</span>Seguimiento para revisar avances.</li>
+
+      </ul>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="btn" data-modal="survey">
+        ENCUENTRA TU PLAN
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   ANÁLISIS TÉCNICO
+===================================================== */
+
+function analysisProcessHTML(){
+
+  return `
+
+    <span class="eyebrow">SWIM · ANÁLISIS TÉCNICO</span>
+
+    <h2 id="modalTitle">Primero observo. Después ajusto.</h2>
+
+    <p class="lead">
+      Reviso los videos que me compartes para identificar
+      oportunidades de mejora. Selecciono prioridades
+      y te explico cómo trabajar cada corrección.
+    </p>
+
+    <div class="modal-section">
+
+      <h3>01 · Observo</h3>
+
+      <p>
+        Reviso brazada, alineación, respiración y coordinación
+        según lo que permite ver la grabación.
+      </p>
+
+      <h3>02 · Identifico</h3>
+
+      <p>
+        Selecciono los ajustes prioritarios en lugar de
+        cambiar todo al mismo tiempo.
+      </p>
+
+      <h3>03 · Aplico</h3>
+
+      <p>
+        Te explico ejercicios y referencias técnicas
+        para trabajar en tus siguientes sesiones.
+      </p>
+
+      <h3>04 · Reevalúo</h3>
+
+      <p>
+        Comparo nuevos videos y ajusto la planificación
+        cuando el programa contratado incluye este seguimiento.
+      </p>
+
+    </div>
+
+    <div class="modal-image-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+
+      <img
+        src="img/ANALIZAR.jpeg"
+        alt="Análisis técnico"
+        style="width:100%;border-radius:10px"
+      >
+
+      <img
+        src="img/ANALIZAR 4.jpeg"
+        alt="Corrección técnica"
+        style="width:100%;border-radius:10px"
+      >
+
+    </div>
+
+    <p>
+      La cantidad de análisis y revisiones depende
+      del programa acordado.
+    </p>
+
+  `;
+
+}
+
+/* =====================================================
+   PREGUNTAS FRECUENTES
+===================================================== */
+
+const faq=[
+
+  ["¿Necesito experiencia para comenzar?",
+   "No. Puedo adaptar el entrenamiento a distintos niveles y objetivos."],
+
+  ["¿Qué disciplinas trabajas?",
+   "Natación, aguas abiertas y fuerza funcional fuera del agua."],
+
+  ["¿Puedo combinar natación con fuerza?",
+   "Sí. Podemos valorar cómo integrar ambas actividades según tu carga actual y tus objetivos."],
+
+  ["¿Qué programa debo elegir?",
+   "BASE está orientado al desarrollo de natación; RENDIMIENTO, a metas de mayor exigencia; y FUERZA, al trabajo fuera del agua. También puedes responder la encuesta."],
+
+  ["¿Cómo realizas el seguimiento?",
+   "Reviso tu proceso y realizo ajustes de acuerdo con el programa contratado y la información que compartas."],
+
+  ["¿Utilizas videollamadas?",
+   "Podemos valorar videollamadas según el programa y las condiciones acordadas."],
+
+  ["¿Cómo trabajas la técnica mediante videos?",
+   "Puedo revisar videos de tu ejecución para identificar aspectos técnicos y orientarte con correcciones."],
+
+  ["¿Puedo mantener mi entrenamiento actual?",
+   "Sí. Tomo en cuenta tus actividades para organizar mejor las cargas."],
+
+  ["¿Qué pasa si no puedo cumplir todas las sesiones?",
+   "Podemos ajustar la programación y priorizar el trabajo más importante."],
+
+  ["¿Puedo cambiar de programa?",
+   "Sí. Podemos revisar otra opción si cambian tus necesidades."],
+
+  ["¿Hay entrenamiento presencial?",
+   "Está sujeto a ubicación, disponibilidad, horarios e instalaciones adecuadas."]
+
+];
+
+function faqHTML(){
+
+  return `
+
+    <span class="eyebrow">SWIM · INFORMACIÓN</span>
+
+    <h2 id="modalTitle">Preguntas frecuentes.</h2>
+
+    <p class="lead">
+      Resuelvo algunas dudas sobre mis programas
+      y forma de trabajo.
+    </p>
+
+    <div class="faq-list">
+
+      ${faq.map(([q,a],i)=>`
+
+        <article class="faq-item">
+
+          <button
+            class="faq-question"
+            aria-expanded="false"
+            type="button"
+          >
+
+            <span>${String(i+1).padStart(2,"0")} · ${q}</span>
+
+            <span aria-hidden="true">+</span>
+
+          </button>
+
+          <div class="faq-answer">
+            <p>${a}</p>
+          </div>
+
+        </article>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+/* =====================================================
+   ENCUESTA
+===================================================== */
+
+const questions=[
+
+  {
+    key:"Disciplina",
+    title:"¿Qué quieres entrenar?",
+    options:[
+      "Natación",
+      "Aguas abiertas",
+      "Fuerza fuera del agua",
+      "No estoy seguro"
+    ]
+  },
+
+  {
+    key:"Objetivo",
+    title:"¿Cuál es tu principal objetivo?",
+    options:[
+      "Mejorar técnica",
+      "Desarrollar resistencia",
+      "Prepararme para una competencia",
+      "Ganar fuerza",
+      "Comenzar a entrenar"
+    ]
+  },
+
+  {
+    key:"Nivel",
+    title:"¿Cómo describes tu nivel?",
+    options:[
+      "Principiante",
+      "Intermedio",
+      "Avanzado"
+    ]
+  },
+
+  {
+    key:"Experiencia",
+    title:"¿Cuánto tiempo llevas entrenando?",
+    options:[
+      "Estoy comenzando",
+      "Menos de un año",
+      "De uno a tres años",
+      "Más de tres años"
+    ]
+  },
+
+  {
+    key:"Disponibilidad",
+    title:"¿Cuántos días puedes entrenar?",
+    options:[
+      "1 a 2 días",
+      "3 a 4 días",
+      "5 a 6 días"
+    ]
+  },
+
+  {
+    key:"Distancia",
+    title:"¿Qué distancia puedes nadar de forma continua?",
+    options:[
+      "Aún no nado de forma continua",
+      "Hasta 200 m",
+      "De 200 a 1,000 m",
+      "Más de 1,000 m",
+      "No aplica"
+    ]
   }
 
-  function recommendPlan(){
-    const a=surveyAnswers;
+];
 
-    if(a.Disciplina==="Fuerza fuera del agua"||a.Objetivo==="Ganar fuerza")return plans[2];
+const questionsForce=[
 
-    if(a.Disciplina==="Aguas abiertas"||a.Objetivo==="Prepararme para una competencia"||a.Nivel==="Avanzado")return plans[1];
+  {
+    key:"Necesidad de fuerza",
+    title:"¿Qué sientes que te falta dentro del agua?",
+    options:[
+      "Me falta fuerza para mantener el ritmo",
+      "Me cuesta sostener la técnica cuando me canso",
+      "Me falta potencia",
+      "Me cuesta mantener una buena posición corporal",
+      "Siento que me falta condición física"
+    ]
+  },
 
-    return plans[0];
+  {
+    key:"Apoyo",
+    title:"¿En qué parte de tu natación quieres más apoyo?",
+    options:[
+      "Brazada",
+      "Patada",
+      "Core y posición corporal",
+      "Salidas y vueltas",
+      "En general"
+    ]
+  },
+
+  {
+    key:"Entrenamiento actual",
+    title:"¿Cómo entrenas actualmente fuera del agua?",
+    options:[
+      "No hago entrenamiento de fuerza",
+      "Hago fuerza ocasionalmente",
+      "Entreno fuerza regularmente",
+      "Hago gimnasio / CrossFit",
+      "Otro"
+    ]
   }
 
-  function renderResult(){
-    const p=recommendPlan();
+];
 
-    openModal(`
-      <span class="eyebrow">SWIM · RESULTADO</span>
-      <h2 id="modalTitle">Tu punto de partida.</h2>
-      <p class="lead">Según tus respuestas, esta puede ser una opción para comenzar. La confirmaré contigo antes de preparar tu entrenamiento.</p>
+function activeQuestions(){
 
-      <div class="result">
-        <span class="eyebrow">PROGRAMA SUGERIDO</span>
-        <h3>${p.title}</h3>
-        <p>${p.description}</p>
-        <div class="plan-price">${money(p.price)} <small>MXN / mes</small></div>
-      </div>
+  const force=surveyAnswers.Disciplina==="Fuerza fuera del agua";
 
-      <div class="modal-actions">
-        <button class="btn" data-plan="${p.id}">CONOCER PROGRAMA</button>
+  return force
+    ?[questions[0],...questionsForce,...questions.slice(1)]
+    :questions;
 
-        <a class="btn btn-yellow" target="_blank" rel="noopener noreferrer"
-          href="${whatsapp("Hola SWIM, respondí la encuesta. Mi programa sugerido es "+p.title+".\n\n"+Object.entries(surveyAnswers).map(([k,v])=>k+": "+v).join("\n"))}">
-          ENVIAR MIS RESPUESTAS
-        </a>
+}
 
-        <button class="btn btn-outline" data-modal="survey">REPETIR ENCUESTA</button>
-      </div>
-    `);
+function openSurvey(){
+
+  surveyAnswers={};
+  surveyStep=0;
+
+  renderSurvey();
+
+}
+
+function renderSurvey(){
+
+  const list=activeQuestions();
+
+  if(surveyStep>=list.length){
+    renderResult();
+    return;
   }
 
-  const legal={
-    privacy:{
-      title:"Aviso de privacidad",
-      sections:[
-        ["Responsable","SWIM es responsable del tratamiento de los datos personales que compartas voluntariamente mediante sus canales de contacto y servicios."],
-        ["Datos personales","Podemos solicitar nombre, datos de contacto, objetivos deportivos e información necesaria para organizar tu entrenamiento."],
-        ["Finalidades","Utilizamos la información para atender solicitudes, organizar programas, mantener comunicación y dar seguimiento al servicio."],
-        ["Protección","Procuramos aplicar medidas razonables para evitar el acceso, uso o divulgación no autorizada de información personal."],
-        ["Derechos","Puedes solicitar información sobre tus datos y ejercer los derechos que correspondan conforme a la legislación aplicable."],
-        ["Contacto","Para consultas sobre privacidad escribe a hola@nova.training."]
-      ]
-    },
-    terms:{
-      title:"Términos y condiciones",
-      sections:[
-        ["Servicios","SWIM ofrece programas de natación, aguas abiertas y fuerza funcional. El alcance de cada servicio depende del programa elegido."],
-        ["Contratación","Las condiciones, duración, forma de pago y servicios incluidos deben confirmarse antes de contratar."],
-        ["Información","El usuario debe proporcionar información correcta para organizar su entrenamiento."],
-        ["Uso personal","Los programas y materiales son para uso personal. No está permitida su reventa o distribución sin autorización."],
-        ["Propiedad intelectual","Los materiales originales de SWIM y demás contenidos protegidos pertenecen a sus titulares correspondientes."],
-        ["Actualizaciones","Las características y precios publicados pueden modificarse; se confirmarán antes de la contratación."]
-      ]
-    },
-    cookies:{
-      title:"Política de cookies",
-      sections:[
-        ["Qué son","Las cookies son pequeños archivos que algunos sitios y servicios pueden almacenar en el navegador."],
-        ["Uso","El sitio puede utilizar tecnologías necesarias para determinadas funciones. Los servicios externos pueden aplicar sus propias políticas."],
-        ["Control","Puedes gestionar o bloquear cookies desde la configuración de tu navegador."]
-      ]
-    },
-    notice:{
-      title:"Aviso legal",
-      sections:[
-        ["Información","El sitio presenta los programas y servicios de entrenamiento de SWIM."],
-        ["Disponibilidad","Los precios, condiciones y características pueden actualizarse."],
-        ["Salud","La información y los programas de entrenamiento no sustituyen una valoración, diagnóstico o tratamiento médico."],
-        ["Contacto","Puedes comunicarte a través de los medios publicados en este sitio."]
-      ]
-    },
-    cancellations:{
-      title:"Cancelaciones y reembolsos",
-      sections:[
-        ["Condiciones","Las condiciones aplicables dependerán del servicio contratado, la legislación vigente y lo informado antes de la compra."],
-        ["Solicitudes","Para solicitar una cancelación, cambio o revisión de un cobro, contacta directamente a SWIM."],
-        ["Revisión","Cada solicitud se evaluará considerando las condiciones contratadas y los derechos que correspondan al consumidor."],
-        ["Resolución","SWIM comunicará la respuesta mediante los canales de contacto correspondientes."]
-      ]
-    },
-    responsibility:{
-      title:"Aviso de responsabilidad",
-      sections:[
-        ["Actividad física","El entrenamiento deportivo implica riesgos. Debes considerar tus capacidades, experiencia y estado de salud."],
-        ["Atención médica","Consulta con un profesional de la salud cuando sea necesario antes de iniciar o modificar actividad física."],
-        ["Instalaciones","Utiliza instalaciones y equipo adecuados. En actividades acuáticas respeta las normas de seguridad y supervisión correspondientes."],
-        ["Aguas abiertas","No realices actividades acuáticas en condiciones inseguras ni entrenes en aguas abiertas sin las medidas de seguridad necesarias."],
-        ["Alcance","El acompañamiento deportivo no sustituye la atención médica especializada."]
-      ]
-    }
+  const q=list[surveyStep];
+  const selected=surveyAnswers[q.key];
+
+  openModal(`
+
+    <span class="eyebrow">SWIM · ENCUENTRA TU PLAN</span>
+
+    <h2 id="modalTitle">Conozcamos tu objetivo.</h2>
+
+    <p class="lead">
+      Pregunta ${surveyStep+1} de ${list.length}
+    </p>
+
+    <div class="progress">
+      <span style="width:${(surveyStep+1)/list.length*100}%"></span>
+    </div>
+
+    <div class="question-title">${q.title}</div>
+
+    <div class="options">
+
+      ${q.options.map((opt,i)=>`
+
+        <button
+          class="option ${selected===opt?"selected":""}"
+          data-answer="${i}"
+          aria-pressed="${selected===opt}"
+          type="button"
+        >
+          ${opt}
+        </button>
+
+      `).join("")}
+
+    </div>
+
+    <div class="survey-footer">
+
+      <button class="btn btn-outline" id="surveyBack" type="button">
+        ${surveyStep===0?"CANCELAR":"ANTERIOR"}
+      </button>
+
+      <button
+        class="btn"
+        id="surveyNext"
+        type="button"
+        ${!selected?"disabled":""}
+      >
+        ${surveyStep===list.length-1?"VER RESULTADO":"CONTINUAR"}
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+function recommendPlan(){
+
+  const a=surveyAnswers;
+
+  if(
+    a.Disciplina==="Fuerza fuera del agua" ||
+    a.Objetivo==="Ganar fuerza"
+  ){
+    return plans[2];
+  }
+
+  if(
+    a.Disciplina==="Aguas abiertas" ||
+    a.Objetivo==="Prepararme para una competencia" ||
+    a.Nivel==="Avanzado"
+  ){
+    return plans[1];
+  }
+
+  return plans[0];
+
+}
+
+function renderResult(){
+
+  const p=recommendPlan();
+
+  openModal(`
+
+    <span class="eyebrow">SWIM · RESULTADO</span>
+
+    <h2 id="modalTitle">Tu punto de partida.</h2>
+
+    <p class="lead">
+      Según tus respuestas, este puede ser un programa
+      adecuado para comenzar. La recomendación se
+      confirmará contigo antes de preparar tu entrenamiento.
+    </p>
+
+    <div class="result">
+
+      <span class="eyebrow">PROGRAMA SUGERIDO</span>
+
+      <h3>${p.title}</h3>
+
+      <p>${p.description}</p>
+
+      <div class="plan-price">
+        ${money(p.price)}
+        <small>MXN / MES</small>
+      </div>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="btn" data-plan="${p.id}">
+        CONOCER PROGRAMA
+      </button>
+
+      <button
+        class="btn btn-yellow"
+        data-send-survey
+        type="button"
+      >
+        ENVIAR MIS RESPUESTAS
+      </button>
+
+      <button class="btn btn-outline" data-modal="survey">
+        REPETIR ENCUESTA
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+/* =====================================================
+   INFORMACIÓN LEGAL
+===================================================== */
+
+const legal={
+
+privacy:{
+title:"Aviso de privacidad",
+sections:[
+["Responsable","SWIM es responsable del tratamiento de los datos personales que compartas voluntariamente mediante sus canales de contacto y servicios."],
+["Datos personales","Podemos solicitar nombre, datos de contacto, objetivos deportivos e información necesaria para organizar tu entrenamiento."],
+["Finalidades","Utilizamos la información para atender solicitudes, organizar programas, mantener comunicación y dar seguimiento al servicio."],
+["Protección","Procuramos aplicar medidas razonables para evitar el acceso, uso o divulgación no autorizada de información personal."],
+["Derechos","Puedes solicitar información sobre tus datos y ejercer los derechos que correspondan conforme a la legislación aplicable."],
+["Contacto","Para consultas sobre privacidad escribe a hola@nova.training."]
+]},
+
+terms:{
+title:"Términos y condiciones",
+sections:[
+["Servicios","SWIM ofrece programas de natación, aguas abiertas y fuerza funcional. El alcance depende del programa elegido."],
+["Contratación","Las condiciones, duración, forma de pago y servicios incluidos deben confirmarse antes de contratar."],
+["Información","El usuario debe proporcionar información correcta para organizar su entrenamiento."],
+["Uso personal","Los programas y materiales son para uso personal. No está permitida su reventa o distribución sin autorización."],
+["Propiedad intelectual","Los materiales originales de SWIM y demás contenidos protegidos pertenecen a sus titulares correspondientes."],
+["Actualizaciones","Las características y precios publicados pueden modificarse; se confirmarán antes de la contratación."]
+]},
+
+cookies:{
+title:"Política de cookies",
+sections:[
+["Qué son","Las cookies son pequeños archivos que algunos sitios y servicios pueden almacenar en el navegador."],
+["Uso","El sitio puede utilizar tecnologías necesarias para determinadas funciones. Los servicios externos pueden aplicar sus propias políticas."],
+["Control","Puedes gestionar o bloquear cookies desde la configuración de tu navegador."]
+]},
+
+notice:{
+title:"Aviso legal",
+sections:[
+["Información","El sitio presenta los programas y servicios de entrenamiento de SWIM."],
+["Disponibilidad","Los precios, condiciones y características pueden actualizarse."],
+["Salud","La información y los programas de entrenamiento no sustituyen una valoración, diagnóstico o tratamiento médico."],
+["Contacto","Puedes comunicarte a través de los medios publicados en este sitio."]
+]},
+
+cancellations:{
+title:"Cancelaciones y reembolsos",
+sections:[
+["Condiciones","Las condiciones aplicables dependerán del servicio contratado, la legislación vigente y lo informado antes de la compra."],
+["Solicitudes","Para solicitar una cancelación, cambio o revisión de un cobro, contacta directamente a SWIM."],
+["Revisión","Cada solicitud se evaluará considerando las condiciones contratadas y los derechos que correspondan al consumidor."],
+["Resolución","SWIM comunicará la respuesta mediante los canales de contacto correspondientes."]
+]},
+
+responsibility:{
+title:"Aviso de responsabilidad",
+sections:[
+["Actividad física","El entrenamiento deportivo implica riesgos. Debes considerar tus capacidades, experiencia y estado de salud."],
+["Atención médica","Consulta con un profesional de la salud cuando sea necesario antes de iniciar o modificar actividad física."],
+["Instalaciones","Utiliza instalaciones y equipo adecuados. En actividades acuáticas respeta las normas de seguridad y supervisión correspondientes."],
+["Aguas abiertas","No realices actividades acuáticas en condiciones inseguras ni entrenes en aguas abiertas sin las medidas de seguridad necesarias."],
+["Alcance","El acompañamiento deportivo no sustituye la atención médica especializada."]
+]}
+
+};
+
+function legalHTML(key){
+
+  const item=legal[key];
+
+  if(!item)return;
+
+  openModal(`
+
+    <span class="eyebrow">SWIM · LEGAL</span>
+
+    <h2 id="modalTitle">${item.title}</h2>
+
+    <div class="legal-text">
+
+      ${item.sections.map(([heading,text],i)=>`
+
+        <h3>${String(i+1).padStart(2,"0")} · ${heading}</h3>
+
+        <p>${text}</p>
+
+      `).join("")}
+
+    </div>
+
+    <div class="modal-actions">
+
+      <a class="btn btn-outline" href="mailto:hola@nova.training">
+        CONTACTAR
+      </a>
+
+    </div>
+
+  `);
+
+}
+
+/* =====================================================
+   NAVEGACIÓN ENTRE MODALES
+===================================================== */
+
+function showModal(type){
+
+  const views={
+
+    plans:plansHTML,
+    coach:coachHTML,
+    method:methodHTML,
+    direction:directionHTML,
+    analysisProcess:analysisProcessHTML,
+    faq:faqHTML
+
   };
 
-  function legalHTML(key){
-    const item=legal[key];
-    if(!item)return;
-
-    openModal(`
-      <span class="eyebrow">SWIM · LEGAL</span>
-      <h2 id="modalTitle">${item.title}</h2>
-
-      <div class="legal-text">
-        ${item.sections.map(([heading,text],i)=>`
-          <h3>${String(i+1).padStart(2,"0")} · ${heading}</h3>
-          <p>${text}</p>
-        `).join("")}
-      </div>
-
-      <div class="modal-actions">
-        <a class="btn btn-outline" href="mailto:hola@nova.training">CONTACTAR</a>
-      </div>
-    `);
+  if(type==="survey"){
+    openSurvey();
+    return;
   }
 
-  function analysisProcessHTML(){
-    return `
-      <span class="eyebrow">SWIM · ANÁLISIS TÉCNICO</span>
-      <h2 id="modalTitle">Primero observo. Después ajusto.</h2>
-
-      <p>Reviso los videos que me compartes para identificar oportunidades de mejora. Antes de aumentar las cargas, doy prioridad a la técnica, el control corporal y la eficiencia del movimiento.</p>
-
-      <div class="swim-analysis-modal">
-        <span class="eyebrow">MI PROCESO</span>
-        <h3>Del video a una corrección útil.</h3>
-
-        <ol class="analysis-steps">
-          <li><strong>01 · Observo</strong><span>Reviso brazada, alineación, respiración y coordinación según lo que permite ver la grabación.</span></li>
-          <li><strong>02 · Identifico</strong><span>Selecciono los ajustes prioritarios en lugar de cambiar todo al mismo tiempo.</span></li>
-          <li><strong>03 · Aplico</strong><span>Te explico ejercicios y referencias técnicas para trabajar en tus siguientes sesiones.</span></li>
-          <li><strong>04 · Reevalúo</strong><span>Comparo nuevos videos y ajusto la planificación cuando el programa contratado incluye este seguimiento.</span></li>
-        </ol>
-
-        <div class="analysis-inline-images swim-process-gallery">
-          <figure>
-            <img alt="Observación de la técnica de natación" loading="lazy" src="img/ANALIZAR.jpeg">
-            <figcaption>Observación de la técnica</figcaption>
-          </figure>
-
-          <figure>
-            <img alt="Revisión de movimientos en natación" loading="lazy" src="img/ANALIZAR 4.jpeg">
-            <figcaption>Correcciones aplicables en el agua</figcaption>
-          </figure>
-        </div>
-
-        <p class="analysis-disclaimer">Imágenes ilustrativas del proceso. La cantidad de análisis y revisiones depende del programa acordado.</p>
-      </div>
-    `;
+  if(views[type]){
+    openModal(views[type]());
   }
 
-  function showModal(type){
-    if(type==="survey"){
-      openSurvey();
-      return;
-    }
+}
 
-    const views={
-      direction:directionHTML,
-      analysisProcess:analysisProcessHTML,
-      coach:coachHTML,
-      plans:plansHTML,
-      faq:faqHTML
-    };
+/* =====================================================
+   EVENTOS GLOBALES
+===================================================== */
 
-    if(views[type])openModal(views[type]());
+document.addEventListener("click",e=>{
+
+  const legalButton=e.target.closest("[data-legal]");
+
+  if(legalButton){
+    e.preventDefault();
+    legalHTML(legalButton.dataset.legal);
+    return;
   }
 
-  document.addEventListener("click",e=>{
+  const contactPlan=e.target.closest("[data-contact-plan]");
 
-    const legalButton=e.target.closest("[data-legal]");
+  if(contactPlan){
 
-    if(legalButton){
-      e.preventDefault();
-      legalHTML(legalButton.dataset.legal);
-      return;
+    const p=plans.find(x=>x.id===contactPlan.dataset.contactPlan);
+
+    if(p){
+      openWhatsApp(
+        `Hola Coach Alan, quiero contratar el programa ${p.title} de ${money(p.price)} MXN mensuales.`
+      );
     }
 
-    const planButton=e.target.closest("[data-plan]");
+    return;
+  }
 
-    if(planButton){
-      e.preventDefault();
-      planDetail(planButton.dataset.plan);
-      return;
+  const planButton=e.target.closest("[data-plan]");
+
+  if(planButton){
+    e.preventDefault();
+    planDetail(planButton.dataset.plan);
+    return;
+  }
+
+  const modalButton=e.target.closest("[data-modal]");
+
+  if(modalButton){
+    e.preventDefault();
+    showModal(modalButton.dataset.modal);
+    return;
+  }
+
+  const faqButton=e.target.closest(".faq-question");
+
+  if(faqButton){
+
+    const item=faqButton.closest(".faq-item");
+    const wasOpen=item.classList.contains("open");
+
+    content.querySelectorAll(".faq-item").forEach(el=>{
+      el.classList.remove("open");
+      el.querySelector(".faq-question").setAttribute("aria-expanded","false");
+    });
+
+    if(!wasOpen){
+      item.classList.add("open");
+      faqButton.setAttribute("aria-expanded","true");
     }
 
-    const modalButton=e.target.closest("[data-modal]");
+    return;
+  }
 
-    if(modalButton){
-      e.preventDefault();
-      showModal(modalButton.dataset.modal);
-      return;
-    }
+  const answerButton=e.target.closest("[data-answer]");
 
-    const faqButton=e.target.closest(".faq-question");
+  if(answerButton){
 
-    if(faqButton){
-      const item=faqButton.closest(".faq-item");
-      const wasOpen=item.classList.contains("open");
+    const q=activeQuestions()[surveyStep];
 
-      content.querySelectorAll(".faq-item").forEach(el=>{
-        el.classList.remove("open");
-        el.querySelector(".faq-question").setAttribute("aria-expanded","false");
-      });
+    surveyAnswers[q.key]=q.options[Number(answerButton.dataset.answer)];
 
-      if(!wasOpen){
-        item.classList.add("open");
-        faqButton.setAttribute("aria-expanded","true");
-      }
+    renderSurvey();
 
-      return;
-    }
+    return;
+  }
 
-    const answerButton=e.target.closest("[data-answer]");
+  if(e.target.closest("#surveyBack")){
 
-    if(answerButton){
-      const q=activeQuestions()[surveyStep];
-      surveyAnswers[q.key]=q.options[Number(answerButton.dataset.answer)];
-      renderSurvey();
-      return;
-    }
-
-    if(e.target.closest("#surveyBack")){
-      if(surveyStep===0)closeModal();
-      else{
-        surveyStep--;
-        renderSurvey();
-      }
-      return;
-    }
-
-    if(e.target.closest("#surveyNext")){
-      if(!surveyAnswers[activeQuestions()[surveyStep].key])return;
-      surveyStep++;
+    if(surveyStep===0){
+      closeModal();
+    }else{
+      surveyStep--;
       renderSurvey();
     }
+
+    return;
+  }
+
+  if(e.target.closest("#surveyNext")){
+
+    if(!surveyAnswers[activeQuestions()[surveyStep].key])return;
+
+    surveyStep++;
+
+    renderSurvey();
+
+    return;
+  }
+
+  if(e.target.closest("[data-send-survey]")){
+
+    const p=recommendPlan();
+
+    const message=
+      "Hola Coach Alan, respondí la encuesta de SWIM.\n\n"+
+      "Mi programa sugerido es: "+p.title+
+      "\n\n"+
+      Object.entries(surveyAnswers)
+        .map(([k,v])=>k+": "+v)
+        .join("\n");
+
+    openWhatsApp(message);
+
+  }
+
+});
+
+/* =====================================================
+   DUDAS · WHATSAPP
+===================================================== */
+
+const chat=document.getElementById("waChat");
+const toggle=document.getElementById("waToggle");
+const close=document.getElementById("waClose");
+
+const input=document.getElementById("waInput");
+const form=document.getElementById("waForm");
+
+function openChat(open,focus=true){
+
+  chat.hidden=!open;
+
+  toggle.setAttribute("aria-expanded",String(open));
+
+  if(!open && focus){
+    toggle.focus({preventScroll:true});
+  }
+
+}
+
+toggle.addEventListener("click",()=>{
+  openChat(chat.hidden);
+});
+
+close.addEventListener("click",()=>{
+  openChat(false);
+});
+
+document.querySelectorAll("[data-open-dudas]").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    closeMenu();
+    openChat(true);
+
   });
 
 });
+
+document.querySelectorAll("[data-wa-question]").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    input.value=button.dataset.waQuestion||"";
+    input.focus();
+
+  });
+
+});
+
+form.addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  const msg=input.value.trim();
+
+  if(!msg)return;
+
+  openWhatsApp("Hola Coach Alan, "+msg);
+
+});
+
+/* =====================================================
+   CIERRE DEL CHAT AL ABRIR MODALES
+===================================================== */
+
+document.addEventListener("click",e=>{
+
+  if(
+    e.target.closest("[data-modal]") ||
+    e.target.closest("[data-plan]") ||
+    e.target.closest("[data-legal]")
+  ){
+    if(!chat.hidden){
+      openChat(false,false);
+    }
+  }
+
+});
+
+/* =====================================================
+   VIDEOS
+===================================================== */
+
+content.addEventListener("click",e=>{
+
+  const video=e.target.closest("video");
+
+  if(video){
+    video.controls=false;
+  }
+
+});
+
+/* =====================================================
+   INICIALIZACIÓN
+===================================================== */
+
+closeMenu();
+
+});
+
 </script>
 
-<!-- DUDAS · CHAT DE WHATSAPP -->
+<!-- =====================================================
+     CHAT HTML
+===================================================== -->
 
 <button
-  aria-controls="waChat"
-  aria-expanded="false"
   class="wa-float"
   id="waToggle"
+  aria-controls="waChat"
+  aria-expanded="false"
   type="button"
 >
   <span class="wa-dot"></span>
   DUDAS
-  <span aria-hidden="true"></span>
 </button>
 
 <section
-  aria-label="Contacto por WhatsApp"
   class="wa-chat"
-  hidden
   id="waChat"
+  aria-label="Contacto por WhatsApp"
+  hidden
 >
 
   <div class="wa-head">
+
     <div>
       <small>SWIM · CONTACTO</small>
       <strong>¿Tienes alguna duda?</strong>
-      <span>Habla directamente conmigo</span>
+      <span>Habla directamente conmigo.</span>
     </div>
 
-    <button aria-label="Cerrar chat" id="waClose" type="button">×</button>
+    <button id="waClose" aria-label="Cerrar chat" type="button">×</button>
+
   </div>
 
   <div class="wa-content">
 
     <div class="wa-message">
-      <strong>Coach</strong>
+      <strong>Coach Alan</strong>
       <p>
-        ¡Hola! Soy Alan. 👋 Cuéntame qué quieres
-        mejorar en tu entrenamiento y te
-        orientaré personalmente.
+        ¡Hola! Soy Alan. Cuéntame qué quieres mejorar
+        en tu entrenamiento y te orientaré personalmente.
       </p>
     </div>
 
@@ -2752,18 +3309,22 @@ document.addEventListener("DOMContentLoaded",()=>{
     </div>
 
     <button class="wa-plan-cta" data-modal="survey" type="button">
+
       <span>
         <strong>ENCUENTRA TU PLAN</strong>
         <small>Responde unas preguntas y descubre tu punto de partida.</small>
       </span>
-      <span aria-hidden="true"></span>
+
+      <span aria-hidden="true">→</span>
+
     </button>
 
     <button class="wa-faq-link" data-modal="faq" type="button">
-      ▶ VER TODAS LAS PREGUNTAS FRECUENTES
+      VER TODAS LAS PREGUNTAS FRECUENTES →
     </button>
 
     <form class="wa-form" id="waForm">
+
       <label for="waInput">TU MENSAJE</label>
 
       <textarea
@@ -2775,9 +3336,9 @@ document.addEventListener("DOMContentLoaded",()=>{
       ></textarea>
 
       <button class="wa-send" type="submit">
-        CONTINUAR
-        <span aria-hidden="true"></span>
+        CONTINUAR →
       </button>
+
     </form>
 
     <p class="wa-note">
@@ -2785,160 +3346,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     </p>
 
   </div>
+
 </section>
-
-<!-- JAVASCRIPT · DUDAS -->
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-
-  const chat = document.getElementById('waChat');
-  const toggle = document.getElementById('waToggle');
-  const close = document.getElementById('waClose');
-
-  const input = document.getElementById('waInput');
-  const form = document.getElementById('waForm');
-
-  const openChat = (open, focus = true) => {
-
-    chat.hidden = !open;
-
-    toggle.setAttribute(
-      'aria-expanded',
-      String(open)
-    );
-
-    if (focus && !open) {
-      toggle.focus({
-        preventScroll: true
-      });
-    }
-
-  };
-
-  toggle.addEventListener('click', () => {
-    openChat(chat.hidden);
-  });
-
-  close.addEventListener('click', () => {
-    openChat(false);
-  });
-
-  document
-    .querySelectorAll('[data-open-dudas]')
-    .forEach(button => {
-
-      button.addEventListener('click', () => {
-
-        document.getElementById('nav')
-          ?.classList.remove('open');
-
-        document.getElementById('menuToggle')
-          ?.setAttribute('aria-expanded', 'false');
-
-        openChat(true);
-
-      });
-
-    });
-
-  document
-    .querySelectorAll('[data-wa-question]')
-    .forEach(button => {
-
-      button.addEventListener('click', () => {
-
-        input.value =
-          button.dataset.waQuestion || '';
-
-      });
-
-    });
-
-  form.addEventListener('submit', e => {
-
-    e.preventDefault();
-
-    const msg = input.value.trim();
-
-    if (msg) {
-
-      window.open(
-        'https://wa.me/525612584271?text=' +
-        encodeURIComponent(
-          'Hola Coach Alan, ' + msg
-        ),
-        '_blank',
-        'noopener,noreferrer'
-      );
-
-    }
-
-  });
-
-  /* TARJETAS GIRATORIAS */
-
-  document.addEventListener('click', e => {
-
-    const flipButton =
-      e.target.closest('[data-flip]');
-
-    if (flipButton) {
-
-      const card =
-        flipButton.closest('.swim-flip');
-
-      if (!card) return;
-
-      const flipped =
-        card.classList.toggle('is-flipped');
-
-      const front =
-        card.querySelector('.swim-front');
-
-      const back =
-        card.querySelector('.swim-back');
-
-      front.inert = flipped;
-      back.inert = !flipped;
-
-      const target =
-        flipped ? back : front;
-
-      target
-        .querySelector('[data-flip]')
-        ?.focus({
-          preventScroll: true
-        });
-
-    }
-
-    if (
-      e.target.closest('[data-modal]') &&
-      !chat.hidden
-    ) {
-
-      openChat(false, false);
-
-    }
-
-  });
-
-  document.addEventListener('keydown', e => {
-
-    if (
-      e.key === 'Escape' &&
-      !chat.hidden
-    ) {
-
-      openChat(false);
-
-    }
-
-  });
-
-});
-</script>
 
 </body>
 </html>
